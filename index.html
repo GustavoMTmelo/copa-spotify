@@ -174,6 +174,30 @@ $('redirectDisplay').textContent=redirectURI;
 @keyframes dustUp{to{transform:translateY(-580px)}}@keyframes dustDown{to{transform:translateY(600px)}}@keyframes cabinSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .gemScoreTable{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums;font-size:12px}.gemScoreTable td,.gemScoreTable th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--gline)}.gemScoreTable td:last-child,.gemScoreTable th:last-child{text-align:right;color:var(--gem)}
 @media(prefers-reduced-motion:reduce){.diveDust{display:none}.diveCabin,.diveEnd{animation:none}}
+/* A single illustrated world remains behind challenge, travel and reveal. */
+#gemsApp .worldStage{position:relative;isolation:isolate;overflow:hidden;min-height:510px;border:1px solid #ffffff25;border-radius:19px;background:#221c16;padding:18px clamp(14px,4vw,32px) 22px;color:#fff;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#gemsApp .worldCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+#gemsApp .worldStage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002,transparent 34%,#0003);pointer-events:none;z-index:-1}
+.worldHUD{position:relative;min-height:140px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-shadow:0 2px 9px #000;z-index:1}
+.worldZone{position:absolute;left:0;top:0;border:1px solid #ffffff32;background:#0c1319cc;color:var(--gem);font-size:10px;letter-spacing:1.15px;text-transform:uppercase;font-weight:800;max-width:45%;padding:6px 10px;border-radius:30px;text-align:left}
+.worldCabin{width:54px;height:51px;display:grid;place-items:center;border:2px solid var(--gem);border-radius:14px;background:#132623;box-shadow:0 0 25px color-mix(in srgb,var(--gem) 68%,transparent),inset 0 0 14px #ffffff12;color:var(--gem);font-size:28px;animation:cabinSway 2.6s ease-in-out infinite alternate;position:relative}
+.giantsTheme .worldCabin{background:#302717}
+.worldStage:not(.worldGiants) .worldCabin:before{content:"";position:absolute;width:2px;height:90px;background:linear-gradient(transparent,#c5d3bd);bottom:100%;left:50%;z-index:-1}
+.worldDistance{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.03em}
+.worldPoints{font-size:17px;font-weight:800;color:var(--gem)}
+.worldOverlay{position:relative;z-index:1;width:100%;max-width:730px;margin:0 auto;flex:1;display:flex;flex-direction:column}
+#gemsApp .worldOverlay .gemBox{margin:0;background:rgba(9,17,17,.84);border:1px solid #dcebe72b;box-shadow:0 10px 30px #0005;backdrop-filter:blur(9px);padding:clamp(14px,3vw,24px);flex:1}
+#gemsApp.giantsTheme .worldOverlay .gemBox{background:rgba(20,18,16,.84)}
+#gemsApp .worldOverlay .gemTheme{background:#263e38c9;border-color:#a4d3c340}
+#gemsApp.giantsTheme .worldOverlay .gemTheme{background:#483d2dca;border-color:#ffc8753d}
+#gemsApp .worldOverlay .gemTheme[aria-pressed=true]{border-color:var(--gem);box-shadow:inset 0 -3px var(--gem)}
+#gemsApp .worldOverlay .gemResults{max-height:300px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--gem) transparent}
+.worldTrack{display:flex;align-items:center;gap:10px;text-align:left;background:#0a1115b8;border:1px solid #ffffff25;border-radius:12px;padding:10px;margin-bottom:10px}
+.worldTrack .gemCover{width:48px;height:48px;border-radius:6px;object-fit:cover;display:grid;place-items:center;background:#353535;flex:none}.worldTrack div{min-width:0;overflow-wrap:anywhere}.worldTrack small{display:block;color:#ddd}
+.worldReveal{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:218px;background:#091110bd;border:1px solid #ffffff30;border-radius:14px;padding:24px;backdrop-filter:blur(8px);gap:7px}
+.worldReveal h2{margin:0;color:var(--gem);font-size:clamp(27px,5vw,42px)}.worldReveal p{margin:0 0 9px;color:#f1f1f1}.worldReveal a{color:var(--gem);font-size:13px}.worldReveal .worldMoving{color:#fff;font-weight:750;font-size:20px}.worldReveal .worldProgress{height:6px;background:#ffffff22;border-radius:6px;overflow:hidden;width:min(100%,320px);margin:9px 0}.worldProgress i{display:block;width:0;height:100%;background:var(--gem)}
+@media(max-width:600px){#gemsApp .worldStage{min-height:520px;padding:12px 10px 16px;gap:7px}.worldHUD{min-height:116px}.worldZone{font-size:9px;padding:5px 7px}.worldCabin{width:45px;height:43px;font-size:23px}#gemsApp .worldOverlay .gemThemes{grid-template-columns:1fr;gap:7px}#gemsApp .worldOverlay .gemTheme{min-height:0;display:flex;gap:8px;align-items:center;padding:11px!important}#gemsApp .worldOverlay .gemTheme small{margin:0;flex:none}.worldReveal{min-height:235px}}
+@media(prefers-reduced-motion:reduce){.worldCabin{animation:none}}
 </style>
 <main id="draftApp" hidden></main>
 <main id="gemsApp" hidden></main>
@@ -241,8 +265,8 @@ D('draftSearch').oninput=e=>{query=e.target.value;clearTimeout(timer);let seq=++
 
 }
 // Solo modes share the same challenge engine, with independent saved games.
-const indieLayers=[['Entrada da mina',0],['Veios de cobre',1000],['Gruta de quartzo',2000],['Galeria de ametista',3000],['Câmara de esmeralda',4000],['Abismo de safira',5000],['Núcleo de diamante',6000]];
-const giantLayers=[['Entrada da torre',0],['Primeiros andares',1000],['Mirante urbano',2000],['Terraço da fama',3000],['Acima das nuvens',4000],['Arranha-céu dos hits',5000],['Topo dos gigantes',6000]];
+const indieLayers=[['Toca das toupeiras',0],['Cemitério de fósseis',1000],['Mina antiga',2000],['Caverna de cristais',3000],['Lago subterrâneo',4000],['Rios de lava',5000],['Núcleo de diamante',6000]];
+const giantLayers=[['Cidade',0],['Arranha-céus',1000],['Montanhas',2000],['Balões de ar quente',3000],['Acima das nuvens',4000],['Céu estrelado',5000],['Espaço',6000]];
 const scoreThresholds=[100000,1000000,100000000,1000000000];
 const scoreTiers=[10,20,50,80,100];
 function soloScore(streams,giants){const tier=scoreThresholds.filter(n=>streams>=n).length;return scoreTiers[giants?tier:4-tier]}
@@ -254,7 +278,7 @@ const gemPools=[
  [...gemArtists.map(value=>({type:'artist',value,title:'Uma faixa de '+value})),{type:'artistOne',title:'Artista com nome de uma palavra'}]
 ];
 const gemTypeLabel={word:'Título',single:'Título',color:'Título',number:'Título',animal:'Título',decade:'Década',artist:'Artista',artistOne:'Artista'};
-let gemBlocked=0;const gemCache=new Map();let gemBusy=false;
+let gemBlocked=0;const gemCache=new Map();let gemBusy=false,worldObserver=null;
 function createSoloGame(giants){
 const gemsRoot=D('gemsApp'),gemStore=giants?'copa-mainstream-giants-v1':'copa-indie-gems-v2',gemLayers=giants?giantLayers:indieLayers,visible=()=>!gemsRoot.hidden&&soloMode===(giants?'giants':'gems');
 const symbol=giants?'★':'◆';
@@ -296,43 +320,92 @@ function gemAdvance(){
   if(gemGame.picks.length<gemLayers.length)gemGame.options=gemOptions();
   gemSave();gemDraw();gemsRoot.querySelector('.gemLayout')?.scrollIntoView({block:'start'});
 }
-const PX=.8,zoneOf=m=>Math.min(gemLayers.length-1,Math.floor(m/1000));
-const skyColors=giants?['#8a5a35','#70476b','#41518f','#27639f','#1b3a78','#111c4a','#05060f']:['#3b2b1c','#4a2d1d','#23444a','#392957','#104638','#112a5c','#07141f'];
-function diveColor(m){const i=zoneOf(m),a=skyColors[i],b=skyColors[Math.min(i+1,6)],f=Math.min(1,m/1000-i);return 'rgb('+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f)).join(',')+')'}
-// Mina: metros crescem para baixo. Torre: metros crescem para cima.
-const diveY=m=>(giants?-1:1)*m*PX;
-function diveScene(t,count){
-  const to=gemTotal()*10,from=to-t.points*10,done=!!gemGame.seen,now=done?to:from;
-  let world='';
-  for(let m=Math.max(0,Math.floor((from-500)/100)*100);m<=to+500;m+=100){
-    world+='<div class="diveMark" style="top:'+diveY(m)+'px">'+gemFormat(m)+' m</div>';
-    if(m%1000===0&&m<7000)world+='<span class="diveZone" style="top:'+diveY(m)+'px">'+gemLayers[m/1000][0]+'</span>';
-    const k=m/100;world+='<i class="diveThing" style="--w:'+(22+k*13%30)+'px;top:'+diveY(m+45)+'px;'+(k%2?'left':'right')+':'+(3+k*7%22)+'%"></i>';
+// Procedural illustrated environments. Coordinates are anchored to metres, so
+// scoring moves the same scenery past the cabin rather than swapping screens.
+const PX=.62,zoneOf=m=>Math.max(0,Math.min(6,Math.floor(m/1000)));
+const palettes=giants?['#6cb8db','#599cce','#467bb4','#355d9b','#22376f','#141b46','#07091e']:['#735136','#564037','#423932','#342650','#114254','#6c211b','#210e35'];
+function worldColor(m){const u=Math.max(0,Math.min(6,m/1000)),i=Math.floor(u),f=u-i,a=palettes[i],b=palettes[Math.min(6,i+1)];return 'rgb('+[1,3,5].map(k=>Math.round(parseInt(a.slice(k,k+2),16)*(1-f)+parseInt(b.slice(k,k+2),16)*f)).join(',')+')'}
+let sceneMeters=0;
+function renderWorld(m){
+  sceneMeters=m;
+  const canvas=D('worldCanvas');if(!canvas||!visible())return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const anchor=86,sign=giants?-1:1,Y=a=>anchor+sign*(a-m)*PX;
+  const rng=(seed,n)=>{const v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};
+  const rect=(x,y,ww,hh,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,ww,hh)};
+  const oval=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
+  const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
+  const line=(pts,c,th=2)=>{ctx.strokeStyle=c;ctx.lineWidth=th;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()};
+  const cloud=(x,y,s,c='#edf4f9c9')=>{oval(x,y,34*s,15*s,c);oval(x-19*s,y-6*s,16*s,16*s,c);oval(x+3*s,y-15*s,19*s,21*s,c);oval(x+23*s,y-6*s,18*s,14*s,c)};
+  function building(x,y,s,seed){let ww=43*s,hh=(72+90*rng(seed,3))*s;rect(x-ww/2,y-hh,ww,hh,'#263b56');rect(x-ww/2,y-hh,ww*.16,hh,'#476587');rect(x-ww/2+2,y-hh-4,ww-4,4,'#859bb2');for(let a=0;a<3;a++)for(let b=0;b<Math.floor(hh/(14*s))-1;b++)rect(x-ww/2+(7+a*12)*s,y-hh+(9+b*14)*s,5*s,8*s,rng(seed+a,b)>.44?'#ffdc91':'#172a43')}
+  function mountain(x,y,s){poly([[x-130*s,y],[x-15*s,y-143*s],[x+108*s,y]],'#364d70');poly([[x-15*s,y-143*s],[x+8*s,y-113*s],[x+25*s,y-96*s],[x-6*s,y-107*s],[x-37*s,y-104*s]],'#e0eff6');poly([[x-15*s,y-143*s],[x+108*s,y],[x+18*s,y]],'#243e64aa')}
+  function balloon(x,y,s,seed){const c=['#e6a047','#e06b65','#7fcbb9'][seed%3];oval(x,y,25*s,32*s,c);oval(x,y,12*s,32*s,'#ffe09c');poly([[x-17*s,y+20*s],[x+17*s,y+20*s],[x+7*s,y+39*s],[x-7*s,y+39*s]],c);line([[x-7*s,y+35*s],[x-5*s,y+45*s]],'#503d37',1.5);line([[x+7*s,y+35*s],[x+5*s,y+45*s]],'#503d37',1.5);rect(x-8*s,y+43*s,16*s,10*s,'#986440')}
+  function star(x,y,s,c='#fff5d9'){poly([[x,y-s*2],[x+s*.6,y-s*.6],[x+s*2,y],[x+s*.6,y+s*.6],[x,y+s*2],[x-s*.6,y+s*.6],[x-s*2,y],[x-s*.6,y-s*.6]],c)}
+  function crystal(x,y,s,c='#50d6b7'){poly([[x-12*s,y],[x-13*s,y-37*s],[x,y-57*s],[x+13*s,y-38*s],[x+10*s,y]],c);poly([[x,y-57*s],[x+13*s,y-38*s],[x+10*s,y],[x,y]],'#ffffff43');poly([[x-13*s,y-37*s],[x,y-57*s],[x,y]],'#00000032')}
+  function mole(x,y,s){oval(x,y+13*s,39*s,32*s,'#392d29');oval(x,y,27*s,19*s,'#9d8375');oval(x-8*s,y+2*s,4*s,4*s,'#19191b');oval(x+8*s,y+2*s,4*s,4*s,'#19191b');oval(x,y+10*s,9*s,6*s,'#d6a198');oval(x-23*s,y+23*s,13*s,6*s,'#d6a198');oval(x+23*s,y+23*s,13*s,6*s,'#d6a198')}
+  function bone(x,y,s){ctx.save();ctx.translate(x,y);ctx.rotate(-.3);rect(-20*s,-4*s,40*s,8*s,'#e6cda7');for(let a of [-20,20])for(let b of [-4,4])oval(a*s,b*s,7*s,7*s,'#e6cda7');ctx.restore()}
+  function fish(x,y,s){oval(x,y,15*s,8*s,'#a3d5df');poly([[x+11*s,y],[x+22*s,y-9*s],[x+22*s,y+9*s]],'#77aabf');oval(x-7*s,y-1*s,2*s,2*s,'#162b48');for(let j=0;j<3;j++)oval(x-19*s-j*7*s,y-j*9*s,2*s,2*s,'#c1ecf099')}
+  // Continuous colour gradient sampled along the camera.
+  const grad=ctx.createLinearGradient(0,0,0,h);for(let j=0;j<=8;j++){let yy=h*j/8;grad.addColorStop(j/8,worldColor(m+(yy-anchor)/(sign*PX)))}ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  // Broad atmosphere/rock texture; stars or mineral grains are fixed in world space.
+  const lo=Math.max(0,Math.floor((m-(h+200)/PX)/180)*180),hi=Math.min(7500,m+(h+200)/PX);
+  for(let a=lo;a<=hi;a+=180){const y=Y(a);if(y<-220||y>h+220)continue;const z=zoneOf(a),seed=Math.floor(a/180);
+    for(let j=0;j<13;j++){const x=rng(seed,j)*w,yy=y+(rng(seed,j+50)-.5)*110;
+       if(giants&&z>=4){if(rng(seed,j+8)>.68)star(x,yy,1.6+rng(seed,j+22)*1.2,'#fff0ceb8');else oval(x,yy,1,1,'#f3f1ff9c')}
+       else if(!giants)oval(x,yy,1+rng(seed,j+12)*2.2,1.3+rng(seed,j+21)*2,'#ffffff18');
+    }
+    const x=w*(seed%2?.14:.86),s=Math.min(1.2,Math.max(.72,w/660));
+    if(giants){
+      if(z===0||z===1){for(let j=0;j<4;j++){let xx=(j+.35)*w/3.6;building(xx,y+48,(.8+rng(seed,j)*.55)*s,seed+j)}}
+      if(z===1){cloud(w*.12,y+20,.75*s);cloud(w*.85,y-46,.55*s)}
+      if(z===2){mountain(w*.18,y+65,1.15*s);mountain(w*.81,y+48,1.4*s);cloud(w*.53,y-47,.7*s)}
+      if(z===3){balloon(x,y-6,.98*s,seed);cloud(w*(seed%2?.8:.2),y+50,.7*s)}
+      if(z===4){cloud(x,y,1.2*s);if(seed%2===0)balloon(w*.76,y-32,.63*s,seed)}
+      if(z===5&&seed%3===0){let xx=x;poly([[xx-34*s,y],[xx+29*s,y-4*s],[xx+38*s,y-17*s],[xx+43*s,y-17*s],[xx+33*s,y+6*s],[xx-29*s,y+7*s]],'#f7f2e3');poly([[xx-5*s,y],[xx-20*s,y-13*s],[xx-12*s,y-13*s],[xx+12*s,y]],'#d7e0ea')}
+      if(z===6&&seed%3===0){let xx=x,yy=y-15;oval(xx,yy,29*s,29*s,'#f1e8bb');oval(xx-9*s,yy+6*s,7*s,7*s,'#bab79a');oval(xx+12*s,yy-9*s,5*s,5*s,'#bab79a');oval(xx+8*s,yy+13*s,4*s,4*s,'#bab79a')}
+      if(z===6&&seed%3===1){rect(x-23*s,y-7*s,46*s,14*s,'#6a91da');rect(x-8*s,y-10*s,16*s,20*s,'#d9e7ef');line([[x,y-10*s],[x,y-25*s]],'#ddd',2)}
+    }else{
+      if(z===0){if(a===0){rect(0,y-26,w,12,'#6ba457');for(let j=0;j<8;j++)oval(j*w/7,y-25,25*s,15*s,'#43834c')}mole(x,y+12,.8*s);line([[w*.38,y-35],[w*.36,y-10],[w*.41,y+14]],'#c3a07875',3)}
+      if(z===1){bone(x,y,.9*s);line([[w-x-18*s,y+35],[w-x-5*s,y+24],[w-x+8*s,y+38],[w-x+21*s,y+25]],'#e29192',9*s)}
+      if(z===2){rect(0,y+35,w,5,'#a87848');rect(0,y+50,w,5,'#7d5638');for(let j=0;j<9;j++)rect(j*w/8,y+32,9,26,'#b99365');line([[x-30*s,y-42],[x+25*s,y-42],[x+25*s,y+20],[x-30*s,y+20],[x-30*s,y-42]],'#98764e',5);rect(x-19*s,y-14*s,37*s,16*s,'#8e8b88');oval(x-10*s,y+5*s,5*s,5*s,'#232424');oval(x+10*s,y+5*s,5*s,5*s,'#232424')}
+      if(z===3){crystal(x-16*s,y+28,.9*s,'#996ee3');crystal(x+3*s,y+25,1.25*s,'#63e1cf');crystal(x+25*s,y+30,.73*s,'#e18bcc');poly([[0,y-55],[w*.13,y-28],[w*.22,y-57]],'#17152e')}
+      if(z===4){for(let j=0;j<3;j++)line([[0,y+32+j*13],[w*.25,y+26+j*13],[w*.5,y+33+j*13],[w*.75,y+26+j*13],[w,y+31+j*13]],'#5ed3d34e',2);fish(x,y-18,.87*s);crystal(w-x,y+54,.85*s,'#5ed3e2')}
+      if(z===5){let base=y+22;poly([[0,base],[w*.18,base-16],[w*.4,base+6],[w*.64,base-8],[w*.82,base+7],[w,base-11],[w,base+49],[0,base+49]],'#ee5b23');poly([[0,base+20],[w*.25,base+7],[w*.48,base+28],[w*.69,base+4],[w,base+22],[w,base+45],[0,base+45]],'#ffb946');for(let j=0;j<4;j++)oval(rng(seed,j+20)*w,base-15-j*7,3,3,'#ffc569')}
+      if(z===6){crystal(x-24*s,y+35,1.05*s,'#a282f2');crystal(x,y+35,1.45*s,'#a3f5ed');crystal(x+27*s,y+35,.94*s,'#ed8fd6');star(w-x,y-17,5,'#fff7cc')}
+    }
   }
-  const dust=Array.from({length:14},(_,i)=>'<i style="left:'+(i*37%97)+'%;animation-delay:-'+(i*.23).toFixed(2)+'s"></i>').join('');
-  return '<section class="dive'+(done?' arrived':'')+'" id="dive" style="background:'+diveColor(now)+'"><div class="diveWorld" id="diveWorld" style="transform:translateY('+(-diveY(now))+'px)">'+world+'</div><div class="diveDust" aria-hidden="true">'+dust+'</div>'+(giants?'':'<div class="diveRope"></div>')+'<div class="diveCabin" aria-hidden="true">'+(giants?'★':'◆')+'</div>'+
-  '<div class="diveTrack">'+gemCover(t)+'<div><strong>'+esc(t.name)+'</strong><small>'+esc(t.artist)+'</small></div></div>'+
-  '<div class="diveHud"><span class="diveMeters" id="diveMeters">'+gemFormat(now)+' m</span><span class="divePoints" id="divePoints">+'+(done?t.points:0)+' pontos</span></div>'+
-  (done?'<div class="diveEnd" role="status"><h2>'+gemGrade(t.points)+' · +'+t.points+'</h2><p>'+gemFormat(t.streams)+' streams</p><button class="gemPrimary" id="gemNext">'+(count===gemLayers.length?'Ver resultado final':giants?'Próximo nível ↑':'Próximo nível ↓')+'</button><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a></div>':'<button class="diveSkip" id="diveSkip">Pular animação</button>')+'</section>';
+  // Subtle metre marks at the sides, not behind the question text directly.
+  for(let a=Math.max(0,Math.floor((m-(h+200)/PX)/500)*500);a<=Math.min(7000,m+(h+200)/PX);a+=500){const y=Y(a);if(y<0||y>h)continue;line([[0,y],[w,y]],'#ffffff20',1);ctx.fillStyle='#ffffffa0';ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillText(gemFormat(a)+' m',w-9,y-4)}
+}
+function sceneShell(m,body,kind,points=''){
+  return '<section class="worldStage '+(giants?'worldGiants':'worldIndie')+' '+kind+'" id="dive" style="background:'+worldColor(m)+'"><canvas id="worldCanvas" class="worldCanvas" aria-hidden="true"></canvas><div class="worldHUD"><span class="worldZone" id="worldZone">'+esc(gemLayers[zoneOf(m)][0])+'</span><div class="worldCabin" aria-hidden="true">'+symbol+'</div><span class="worldDistance" id="diveMeters">'+gemFormat(m)+' m</span>'+(points!==''?'<span class="worldPoints" id="divePoints">'+points+'</span>':'')+'</div><div class="worldOverlay">'+body+'</div></section>';
+}
+function diveScene(t,count){
+ const to=gemTotal()*10,from=to-t.points*10,done=!!gemGame.seen,now=done?to:from;
+ const track='<div class="worldTrack">'+gemCover(t)+'<div><strong>'+esc(t.name)+'</strong><small>'+esc(t.artist)+'</small></div></div>';
+ const panel=done?'<div class="worldReveal" role="status"><h2>'+gemGrade(t.points)+' · +'+t.points+'</h2><p>'+gemFormat(t.streams)+' streams</p><button class="gemPrimary" id="gemNext">'+(count===gemLayers.length?'Ver resultado final':giants?'Próximo nível ↑':'Próximo nível ↓')+'</button><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a></div>':'<div class="worldReveal"><div class="worldMoving">'+(giants?'Subindo…':'Descendo…')+'</div><div class="worldProgress"><i id="worldProgress"></i></div><button id="diveSkip">Pular animação</button></div>';
+ return sceneShell(now,track+panel,done?'worldArrived':'worldMovingStage','+'+(done?t.points:0)+' pontos');
 }
 function diveRun(t){
-  const active=gemGame,to=gemTotal()*10,from=to-t.points*10,duration=1600+t.points*28;
-  const finish=()=>{cancelAnimationFrame(diveFrame);if(gemGame!==active||!visible())return;active.seen=true;gemSave();gemDraw();D('gemNext')?.focus({preventScroll:true})};
-  D('diveSkip').onclick=finish;
-  window.scrollTo(0,D('dive').getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-8);
-  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){diveFrame=requestAnimationFrame(finish);return}
-  let start=null;
-  const step=time=>{
-    if(gemGame!==active||!visible()||!D('dive'))return;
-    start??=time;
-    const p=Math.min(1,Math.max(0,time-start-350)/duration),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round(from+(to-from)*e);
-    D('diveWorld').style.transform='translateY('+(-diveY(m))+'px)';D('dive').style.background=diveColor(m);
-    D('diveMeters').textContent=gemFormat(m)+' m';D('divePoints').textContent='+'+Math.round(t.points*e)+' pontos';
-    if(time-start<duration+750)diveFrame=requestAnimationFrame(step);else finish();
-  };
-  diveFrame=requestAnimationFrame(step);
+ const active=gemGame,to=gemTotal()*10,from=to-t.points*10,duration=1600+t.points*28;
+ const finish=()=>{cancelAnimationFrame(diveFrame);if(gemGame!==active||!visible())return;active.seen=true;gemSave();gemDraw();D('gemNext')?.focus({preventScroll:true})};
+ D('diveSkip').onclick=finish;
+ window.scrollTo(0,D('dive').getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-8);
+ if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){diveFrame=requestAnimationFrame(finish);return}
+ let start=null;
+ const step=time=>{
+   if(gemGame!==active||!visible()||!D('worldCanvas'))return;
+   start??=time;
+   const p=Math.min(1,Math.max(0,time-start-250)/duration),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round(from+(to-from)*e);
+   renderWorld(m);D('diveMeters').textContent=gemFormat(m)+' m';D('worldZone').textContent=gemLayers[zoneOf(m)][0];D('divePoints').textContent='+'+Math.round(t.points*e)+' pontos';D('worldProgress').style.width=Math.round(p*100)+'%';
+   if(time-start<duration+550)diveFrame=requestAnimationFrame(step);else finish();
+ };
+ diveFrame=requestAnimationFrame(step);
 }
-function gemDraw(){cancelAnimationFrame(diveFrame);clearTimeout(gemSearchTimer);gemSeq++;if(!visible())return;gemsRoot.classList.toggle('giantsTheme',giants);const started=!!gemGame,count=gemGame?.picks.length||0,finished=started&&count===gemLayers.length&&!gemGame.reveal,pending=!!gemGame?.reveal&&!gemGame.seen,shown=gemGame?gemGame.picks.slice(0,pending?count-1:count):[],total=shown.reduce((a,t)=>a+t.points,0),depth=total*10,layer=zoneOf(depth),record=pending&&gemBest===gemTotal()&&count===gemLayers.length?'—':gemFormat(gemBest);
+function gemDraw(){cancelAnimationFrame(diveFrame);clearTimeout(gemSearchTimer);gemSeq++;if(!visible())return;worldObserver?.disconnect();worldObserver=null;gemsRoot.classList.toggle('giantsTheme',giants);const started=!!gemGame,count=gemGame?.picks.length||0,finished=started&&count===gemLayers.length&&!gemGame.reveal,pending=!!gemGame?.reveal&&!gemGame.seen,shown=gemGame?gemGame.picks.slice(0,pending?count-1:count):[],total=shown.reduce((a,t)=>a+t.points,0),depth=total*10,layer=zoneOf(depth),record=pending&&gemBest===gemTotal()&&count===gemLayers.length?'—':gemFormat(gemBest);
 const title=giants?'Mainstream Giants':'Indie Gems',action=giants?'Começar a subida ↑':'Começar a mineração ↓';
 gemsRoot.innerHTML='<section class="gemHero"><div class="gemHeroArt" aria-hidden="true">'+Array.from({length:3},()=>'<i class="'+(giants?'giantTower':'gemCrystal')+'"></i>').join('')+'</div><div class="gemKicker">'+(giants?'O caminho até o topo':'Exploração musical')+'</div><h1>'+title+'</h1><p>'+(giants?'Conquiste uma torre de sucessos musicais. Quanto mais streams uma faixa tem, mais pontos você ganha.':'Desça pela mina e descubra faixas escondidas. Quanto menos streams, mais pontos você ganha.')+'</p>'+(!started?'<button class="gemPrimary" id="gemStart">'+action+'</button>':'')+'</section><div class="gemStats"><div class="gemStat"><small>Pontos</small><strong>'+gemFormat(total)+'</strong></div><div class="gemStat"><small>'+(giants?'Hits coletados':'Gemas coletadas')+'</small><strong>'+shown.length+'/7</strong></div><div class="gemStat"><small>Recorde pessoal</small><strong>'+record+'</strong></div></div>';
 const mapOrder=gemLayers.map((l,i)=>({l,i}));if(giants)mapOrder.reverse();
@@ -346,8 +419,10 @@ if(!started){content='<section class="gemBox"><h2>'+(giants?'Escolha os maiores 
 else if(gemGame.reveal){content=diveScene(gemGame.picks[count-1],count)}
 else if(finished){let best=gemGame.picks.reduce((a,b)=>giants?(a.streams>=b.streams?a:b):(a.streams<=b.streams?a:b));content='<section class="gemBox gemEnd"><div class="gemStone" aria-hidden="true">'+[symbol,symbol,symbol].join(' ')+'</div><h2>'+(giants?'Subida concluída!':'Mergulho na mina concluído!')+'</h2><strong>'+gemFormat(gemTotal())+'</strong><p>pontos de 700 possíveis · '+gemFormat(gemTotal()*10)+' m</p><p>'+(giants?'Maior sucesso: ':'Gema mais rara: ')+'<b>'+esc(best.name)+'</b> · '+esc(best.artist)+' · '+gemFormat(best.streams)+' streams</p><button class="gemPrimary" id="gemAgain">'+(giants?'Nova subida':'Nova exploração')+'</button></section>'}
 else{let selected=gemGame.chosen;content='<section class="gemBox"><div class="gemProgress"><span>Nível '+(count+1)+' de 7 · '+gemLayers[layer][0]+'</span><strong>'+gemFormat(depth)+' m</strong></div><div class="gemProgressBar"><i style="width:'+Math.round(count/7*100)+'%"></i></div><h2>Escolha um desafio</h2><div class="gemThemes">'+gemGame.options.map((c,i)=>'<button class="gemTheme" data-gem-theme="'+i+'" aria-pressed="'+(selected===i)+'" '+(gemPickBusy?'disabled':'')+'><small>'+gemTypeLabel[c.type]+'</small>'+esc(c.title)+'</button>').join('')+'</div><div class="gemFoot"><button id="gemReroll" '+(gemGame.rerolled||gemPickBusy?'disabled':'')+'>'+(gemGame.rerolled?'Temas já trocados':'Trocar temas (1 por nível)')+'</button></div>'+(selected!==null?'<label class="gemSearch">Buscar música ou artista<input id="gemSearch" autocomplete="off" placeholder="Digite pelo menos 3 caracteres" value="'+esc(gemQuery)+'" '+(gemPickBusy?'disabled':'')+'></label><div class="gemResults" id="gemMatches" aria-live="polite"></div>':'<p>Selecione uma das opções para começar a busca.</p>')+'<p id="gemStatus" class="gemMsg '+(gemError?'gemError':'')+'" role="status">'+esc(gemMessage)+'</p></section>'}
+if(started&&!gemGame.reveal)content=sceneShell(depth,content,finished?'worldFinal':'worldQuestion');
 if(started&&!finished&&!pending)content+='<div class="gemFoot"><button id="gemReset" '+(gemPickBusy?'disabled':'')+'>'+(giants?'Reiniciar subida':'Reiniciar exploração')+'</button></div>';
 gemsRoot.innerHTML+='<div class="gemLayout"><div>'+content+'</div><aside>'+map+finds+rules+'</aside></div>';
+if(D('worldCanvas')){renderWorld(depth);if(typeof ResizeObserver==='function'){worldObserver=new ResizeObserver(()=>{if(visible())renderWorld(sceneMeters)});worldObserver.observe(D('dive'))}}
 if(D('gemStart'))D('gemStart').onclick=gemNew;if(D('gemAgain'))D('gemAgain').onclick=gemNew;
 if(D('gemReset'))D('gemReset').onclick=()=>{if(!gemPickBusy&&confirm('Abandonar esta exploração e começar outra?'))gemNew()};
 if(D('gemNext'))D('gemNext').onclick=gemAdvance;
