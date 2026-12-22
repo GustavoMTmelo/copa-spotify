@@ -172,32 +172,21 @@ $('redirectDisplay').textContent=redirectURI;
 .diveEnd h2{margin:0;color:var(--gem);font-size:26px}.diveEnd p{margin:4px 0 10px;font-size:13px;color:#ddd}.diveEnd a{color:var(--gem);font-size:13px;display:inline-block;margin:0 8px}
 .diveSkip{position:absolute;right:12px;bottom:12px;font-size:12px;background:#000a}
 @keyframes dustUp{to{transform:translateY(-580px)}}@keyframes dustDown{to{transform:translateY(600px)}}@keyframes cabinSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.dive.quiz{height:auto;min-height:660px;padding:225px 16px 18px;text-align:left}
+.quiz .diveWorld{top:100px}.quiz .diveCabin{top:100px}.quiz .diveRope{height:70px}
+.quiz .diveZone{display:none}.diveNow{position:absolute;top:142px;left:0;right:0;text-align:center;font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;font-variant-numeric:tabular-nums}
+.quizPanel{position:relative;max-width:560px;margin:auto;background:#0b1614c7;border:1px solid var(--gline);border-radius:16px;padding:16px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.giantsTheme .quizPanel{background:#171310c9}.quizPanel h2{font-size:21px}.quizPanel p{color:var(--gmuted)}
+.quiz .gemResults{max-height:330px;overflow-y:auto}
+.diveArt,.diveStrip{position:absolute;pointer-events:none}.diveArt svg,.diveStrip svg{display:block}.diveStrip{left:0;right:0}
+.diveStrip.mountains{-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+.diveArt.cloud{opacity:.8}.diveStrip.lava{filter:drop-shadow(0 -10px 18px #ff6a1f)}
+.diveArt.balloon,.diveArt.satellite,.diveArt.fish,.diveArt.rocket{animation:artFloat 2.6s ease-in-out infinite alternate}
+.diveStars{position:absolute;inset:0;z-index:-1;pointer-events:none}.diveStars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes artFloat{to{transform:translateY(-10px)}}@keyframes twinkle{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.diveArt,.diveStars i{animation:none!important}}
 .gemScoreTable{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums;font-size:12px}.gemScoreTable td,.gemScoreTable th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--gline)}.gemScoreTable td:last-child,.gemScoreTable th:last-child{text-align:right;color:var(--gem)}
 @media(prefers-reduced-motion:reduce){.diveDust{display:none}.diveCabin,.diveEnd{animation:none}}
-/* A single illustrated world remains behind challenge, travel and reveal. */
-#gemsApp .worldStage{position:relative;isolation:isolate;overflow:hidden;min-height:510px;border:1px solid #ffffff25;border-radius:19px;background:#221c16;padding:18px clamp(14px,4vw,32px) 22px;color:#fff;display:flex;flex-direction:column;align-items:stretch;gap:12px}
-#gemsApp .worldCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
-#gemsApp .worldStage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002,transparent 34%,#0003);pointer-events:none;z-index:-1}
-.worldHUD{position:relative;min-height:140px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-shadow:0 2px 9px #000;z-index:1}
-.worldZone{position:absolute;left:0;top:0;border:1px solid #ffffff32;background:#0c1319cc;color:var(--gem);font-size:10px;letter-spacing:1.15px;text-transform:uppercase;font-weight:800;max-width:45%;padding:6px 10px;border-radius:30px;text-align:left}
-.worldCabin{width:54px;height:51px;display:grid;place-items:center;border:2px solid var(--gem);border-radius:14px;background:#132623;box-shadow:0 0 25px color-mix(in srgb,var(--gem) 68%,transparent),inset 0 0 14px #ffffff12;color:var(--gem);font-size:28px;animation:cabinSway 2.6s ease-in-out infinite alternate;position:relative}
-.giantsTheme .worldCabin{background:#302717}
-.worldStage:not(.worldGiants) .worldCabin:before{content:"";position:absolute;width:2px;height:90px;background:linear-gradient(transparent,#c5d3bd);bottom:100%;left:50%;z-index:-1}
-.worldDistance{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.03em}
-.worldPoints{font-size:17px;font-weight:800;color:var(--gem)}
-.worldOverlay{position:relative;z-index:1;width:100%;max-width:730px;margin:0 auto;flex:1;display:flex;flex-direction:column}
-#gemsApp .worldOverlay .gemBox{margin:0;background:rgba(9,17,17,.84);border:1px solid #dcebe72b;box-shadow:0 10px 30px #0005;backdrop-filter:blur(9px);padding:clamp(14px,3vw,24px);flex:1}
-#gemsApp.giantsTheme .worldOverlay .gemBox{background:rgba(20,18,16,.84)}
-#gemsApp .worldOverlay .gemTheme{background:#263e38c9;border-color:#a4d3c340}
-#gemsApp.giantsTheme .worldOverlay .gemTheme{background:#483d2dca;border-color:#ffc8753d}
-#gemsApp .worldOverlay .gemTheme[aria-pressed=true]{border-color:var(--gem);box-shadow:inset 0 -3px var(--gem)}
-#gemsApp .worldOverlay .gemResults{max-height:300px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--gem) transparent}
-.worldTrack{display:flex;align-items:center;gap:10px;text-align:left;background:#0a1115b8;border:1px solid #ffffff25;border-radius:12px;padding:10px;margin-bottom:10px}
-.worldTrack .gemCover{width:48px;height:48px;border-radius:6px;object-fit:cover;display:grid;place-items:center;background:#353535;flex:none}.worldTrack div{min-width:0;overflow-wrap:anywhere}.worldTrack small{display:block;color:#ddd}
-.worldReveal{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:218px;background:#091110bd;border:1px solid #ffffff30;border-radius:14px;padding:24px;backdrop-filter:blur(8px);gap:7px}
-.worldReveal h2{margin:0;color:var(--gem);font-size:clamp(27px,5vw,42px)}.worldReveal p{margin:0 0 9px;color:#f1f1f1}.worldReveal a{color:var(--gem);font-size:13px}.worldReveal .worldMoving{color:#fff;font-weight:750;font-size:20px}.worldReveal .worldProgress{height:6px;background:#ffffff22;border-radius:6px;overflow:hidden;width:min(100%,320px);margin:9px 0}.worldProgress i{display:block;width:0;height:100%;background:var(--gem)}
-@media(max-width:600px){#gemsApp .worldStage{min-height:520px;padding:12px 10px 16px;gap:7px}.worldHUD{min-height:116px}.worldZone{font-size:9px;padding:5px 7px}.worldCabin{width:45px;height:43px;font-size:23px}#gemsApp .worldOverlay .gemThemes{grid-template-columns:1fr;gap:7px}#gemsApp .worldOverlay .gemTheme{min-height:0;display:flex;gap:8px;align-items:center;padding:11px!important}#gemsApp .worldOverlay .gemTheme small{margin:0;flex:none}.worldReveal{min-height:235px}}
-@media(prefers-reduced-motion:reduce){.worldCabin{animation:none}}
 </style>
 <main id="draftApp" hidden></main>
 <main id="gemsApp" hidden></main>
@@ -278,7 +267,7 @@ const gemPools=[
  [...gemArtists.map(value=>({type:'artist',value,title:'Uma faixa de '+value})),{type:'artistOne',title:'Artista com nome de uma palavra'}]
 ];
 const gemTypeLabel={word:'Título',single:'Título',color:'Título',number:'Título',animal:'Título',decade:'Década',artist:'Artista',artistOne:'Artista'};
-let gemBlocked=0;const gemCache=new Map();let gemBusy=false,worldObserver=null;
+let gemBlocked=0;const gemCache=new Map();let gemBusy=false;
 function createSoloGame(giants){
 const gemsRoot=D('gemsApp'),gemStore=giants?'copa-mainstream-giants-v1':'copa-indie-gems-v2',gemLayers=giants?giantLayers:indieLayers,visible=()=>!gemsRoot.hidden&&soloMode===(giants?'giants':'gems');
 const symbol=giants?'★':'◆';
@@ -318,94 +307,101 @@ try{if(reason==='Verificar ano'){const year=await gemLookupYear(t);if(year===nul
 function gemAdvance(){
   gemGame.reveal=false;gemGame.chosen=null;gemGame.rerolled=false;
   if(gemGame.picks.length<gemLayers.length)gemGame.options=gemOptions();
-  gemSave();gemDraw();gemsRoot.querySelector('.gemLayout')?.scrollIntoView({block:'start'});
+  gemSave();gemDraw();const top=gemsRoot.querySelector('.gemLayout');if(top)window.scrollTo(0,top.getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-8);
 }
-// Procedural illustrated environments. Coordinates are anchored to metres, so
-// scoring moves the same scenery past the cabin rather than swapping screens.
-const PX=.62,zoneOf=m=>Math.max(0,Math.min(6,Math.floor(m/1000)));
-const palettes=giants?['#6cb8db','#599cce','#467bb4','#355d9b','#22376f','#141b46','#07091e']:['#735136','#564037','#423932','#342650','#114254','#6c211b','#210e35'];
-function worldColor(m){const u=Math.max(0,Math.min(6,m/1000)),i=Math.floor(u),f=u-i,a=palettes[i],b=palettes[Math.min(6,i+1)];return 'rgb('+[1,3,5].map(k=>Math.round(parseInt(a.slice(k,k+2),16)*(1-f)+parseInt(b.slice(k,k+2),16)*f)).join(',')+')'}
-let sceneMeters=0;
-function renderWorld(m){
-  sceneMeters=m;
-  const canvas=D('worldCanvas');if(!canvas||!visible())return;
-  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
-  const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);
-  const anchor=86,sign=giants?-1:1,Y=a=>anchor+sign*(a-m)*PX;
-  const rng=(seed,n)=>{const v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};
-  const rect=(x,y,ww,hh,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,ww,hh)};
-  const oval=(x,y,rx,ry,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
-  const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
-  const line=(pts,c,th=2)=>{ctx.strokeStyle=c;ctx.lineWidth=th;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();pts.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()};
-  const cloud=(x,y,s,c='#edf4f9c9')=>{oval(x,y,34*s,15*s,c);oval(x-19*s,y-6*s,16*s,16*s,c);oval(x+3*s,y-15*s,19*s,21*s,c);oval(x+23*s,y-6*s,18*s,14*s,c)};
-  function building(x,y,s,seed){let ww=43*s,hh=(72+90*rng(seed,3))*s;rect(x-ww/2,y-hh,ww,hh,'#263b56');rect(x-ww/2,y-hh,ww*.16,hh,'#476587');rect(x-ww/2+2,y-hh-4,ww-4,4,'#859bb2');for(let a=0;a<3;a++)for(let b=0;b<Math.floor(hh/(14*s))-1;b++)rect(x-ww/2+(7+a*12)*s,y-hh+(9+b*14)*s,5*s,8*s,rng(seed+a,b)>.44?'#ffdc91':'#172a43')}
-  function mountain(x,y,s){poly([[x-130*s,y],[x-15*s,y-143*s],[x+108*s,y]],'#364d70');poly([[x-15*s,y-143*s],[x+8*s,y-113*s],[x+25*s,y-96*s],[x-6*s,y-107*s],[x-37*s,y-104*s]],'#e0eff6');poly([[x-15*s,y-143*s],[x+108*s,y],[x+18*s,y]],'#243e64aa')}
-  function balloon(x,y,s,seed){const c=['#e6a047','#e06b65','#7fcbb9'][seed%3];oval(x,y,25*s,32*s,c);oval(x,y,12*s,32*s,'#ffe09c');poly([[x-17*s,y+20*s],[x+17*s,y+20*s],[x+7*s,y+39*s],[x-7*s,y+39*s]],c);line([[x-7*s,y+35*s],[x-5*s,y+45*s]],'#503d37',1.5);line([[x+7*s,y+35*s],[x+5*s,y+45*s]],'#503d37',1.5);rect(x-8*s,y+43*s,16*s,10*s,'#986440')}
-  function star(x,y,s,c='#fff5d9'){poly([[x,y-s*2],[x+s*.6,y-s*.6],[x+s*2,y],[x+s*.6,y+s*.6],[x,y+s*2],[x-s*.6,y+s*.6],[x-s*2,y],[x-s*.6,y-s*.6]],c)}
-  function crystal(x,y,s,c='#50d6b7'){poly([[x-12*s,y],[x-13*s,y-37*s],[x,y-57*s],[x+13*s,y-38*s],[x+10*s,y]],c);poly([[x,y-57*s],[x+13*s,y-38*s],[x+10*s,y],[x,y]],'#ffffff43');poly([[x-13*s,y-37*s],[x,y-57*s],[x,y]],'#00000032')}
-  function mole(x,y,s){oval(x,y+13*s,39*s,32*s,'#392d29');oval(x,y,27*s,19*s,'#9d8375');oval(x-8*s,y+2*s,4*s,4*s,'#19191b');oval(x+8*s,y+2*s,4*s,4*s,'#19191b');oval(x,y+10*s,9*s,6*s,'#d6a198');oval(x-23*s,y+23*s,13*s,6*s,'#d6a198');oval(x+23*s,y+23*s,13*s,6*s,'#d6a198')}
-  function bone(x,y,s){ctx.save();ctx.translate(x,y);ctx.rotate(-.3);rect(-20*s,-4*s,40*s,8*s,'#e6cda7');for(let a of [-20,20])for(let b of [-4,4])oval(a*s,b*s,7*s,7*s,'#e6cda7');ctx.restore()}
-  function fish(x,y,s){oval(x,y,15*s,8*s,'#a3d5df');poly([[x+11*s,y],[x+22*s,y-9*s],[x+22*s,y+9*s]],'#77aabf');oval(x-7*s,y-1*s,2*s,2*s,'#162b48');for(let j=0;j<3;j++)oval(x-19*s-j*7*s,y-j*9*s,2*s,2*s,'#c1ecf099')}
-  // Continuous colour gradient sampled along the camera.
-  const grad=ctx.createLinearGradient(0,0,0,h);for(let j=0;j<=8;j++){let yy=h*j/8;grad.addColorStop(j/8,worldColor(m+(yy-anchor)/(sign*PX)))}ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
-  // Broad atmosphere/rock texture; stars or mineral grains are fixed in world space.
-  const lo=Math.max(0,Math.floor((m-(h+200)/PX)/180)*180),hi=Math.min(7500,m+(h+200)/PX);
-  for(let a=lo;a<=hi;a+=180){const y=Y(a);if(y<-220||y>h+220)continue;const z=zoneOf(a),seed=Math.floor(a/180);
-    for(let j=0;j<13;j++){const x=rng(seed,j)*w,yy=y+(rng(seed,j+50)-.5)*110;
-       if(giants&&z>=4){if(rng(seed,j+8)>.68)star(x,yy,1.6+rng(seed,j+22)*1.2,'#fff0ceb8');else oval(x,yy,1,1,'#f3f1ff9c')}
-       else if(!giants)oval(x,yy,1+rng(seed,j+12)*2.2,1.3+rng(seed,j+21)*2,'#ffffff18');
-    }
-    const x=w*(seed%2?.14:.86),s=Math.min(1.2,Math.max(.72,w/660));
-    if(giants){
-      if(z===0||z===1){for(let j=0;j<4;j++){let xx=(j+.35)*w/3.6;building(xx,y+48,(.8+rng(seed,j)*.55)*s,seed+j)}}
-      if(z===1){cloud(w*.12,y+20,.75*s);cloud(w*.85,y-46,.55*s)}
-      if(z===2){mountain(w*.18,y+65,1.15*s);mountain(w*.81,y+48,1.4*s);cloud(w*.53,y-47,.7*s)}
-      if(z===3){balloon(x,y-6,.98*s,seed);cloud(w*(seed%2?.8:.2),y+50,.7*s)}
-      if(z===4){cloud(x,y,1.2*s);if(seed%2===0)balloon(w*.76,y-32,.63*s,seed)}
-      if(z===5&&seed%3===0){let xx=x;poly([[xx-34*s,y],[xx+29*s,y-4*s],[xx+38*s,y-17*s],[xx+43*s,y-17*s],[xx+33*s,y+6*s],[xx-29*s,y+7*s]],'#f7f2e3');poly([[xx-5*s,y],[xx-20*s,y-13*s],[xx-12*s,y-13*s],[xx+12*s,y]],'#d7e0ea')}
-      if(z===6&&seed%3===0){let xx=x,yy=y-15;oval(xx,yy,29*s,29*s,'#f1e8bb');oval(xx-9*s,yy+6*s,7*s,7*s,'#bab79a');oval(xx+12*s,yy-9*s,5*s,5*s,'#bab79a');oval(xx+8*s,yy+13*s,4*s,4*s,'#bab79a')}
-      if(z===6&&seed%3===1){rect(x-23*s,y-7*s,46*s,14*s,'#6a91da');rect(x-8*s,y-10*s,16*s,20*s,'#d9e7ef');line([[x,y-10*s],[x,y-25*s]],'#ddd',2)}
-    }else{
-      if(z===0){if(a===0){rect(0,y-26,w,12,'#6ba457');for(let j=0;j<8;j++)oval(j*w/7,y-25,25*s,15*s,'#43834c')}mole(x,y+12,.8*s);line([[w*.38,y-35],[w*.36,y-10],[w*.41,y+14]],'#c3a07875',3)}
-      if(z===1){bone(x,y,.9*s);line([[w-x-18*s,y+35],[w-x-5*s,y+24],[w-x+8*s,y+38],[w-x+21*s,y+25]],'#e29192',9*s)}
-      if(z===2){rect(0,y+35,w,5,'#a87848');rect(0,y+50,w,5,'#7d5638');for(let j=0;j<9;j++)rect(j*w/8,y+32,9,26,'#b99365');line([[x-30*s,y-42],[x+25*s,y-42],[x+25*s,y+20],[x-30*s,y+20],[x-30*s,y-42]],'#98764e',5);rect(x-19*s,y-14*s,37*s,16*s,'#8e8b88');oval(x-10*s,y+5*s,5*s,5*s,'#232424');oval(x+10*s,y+5*s,5*s,5*s,'#232424')}
-      if(z===3){crystal(x-16*s,y+28,.9*s,'#996ee3');crystal(x+3*s,y+25,1.25*s,'#63e1cf');crystal(x+25*s,y+30,.73*s,'#e18bcc');poly([[0,y-55],[w*.13,y-28],[w*.22,y-57]],'#17152e')}
-      if(z===4){for(let j=0;j<3;j++)line([[0,y+32+j*13],[w*.25,y+26+j*13],[w*.5,y+33+j*13],[w*.75,y+26+j*13],[w,y+31+j*13]],'#5ed3d34e',2);fish(x,y-18,.87*s);crystal(w-x,y+54,.85*s,'#5ed3e2')}
-      if(z===5){let base=y+22;poly([[0,base],[w*.18,base-16],[w*.4,base+6],[w*.64,base-8],[w*.82,base+7],[w,base-11],[w,base+49],[0,base+49]],'#ee5b23');poly([[0,base+20],[w*.25,base+7],[w*.48,base+28],[w*.69,base+4],[w,base+22],[w,base+45],[0,base+45]],'#ffb946');for(let j=0;j<4;j++)oval(rng(seed,j+20)*w,base-15-j*7,3,3,'#ffc569')}
-      if(z===6){crystal(x-24*s,y+35,1.05*s,'#a282f2');crystal(x,y+35,1.45*s,'#a3f5ed');crystal(x+27*s,y+35,.94*s,'#ed8fd6');star(w-x,y-17,5,'#fff7cc')}
-    }
-  }
-  // Subtle metre marks at the sides, not behind the question text directly.
-  for(let a=Math.max(0,Math.floor((m-(h+200)/PX)/500)*500);a<=Math.min(7000,m+(h+200)/PX);a+=500){const y=Y(a);if(y<0||y>h)continue;line([[0,y],[w,y]],'#ffffff20',1);ctx.fillStyle='#ffffffa0';ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillText(gemFormat(a)+' m',w-9,y-4)}
+const PX=.8,zoneOf=m=>Math.min(gemLayers.length-1,Math.floor(m/1000));
+const skyColors=giants?['#8fd0ee','#63b0e4','#4a8fd0','#3567ab','#27407c','#121a45','#03040e']:['#6b4424','#55392a','#3c332e','#2b2450','#103c4a','#4a170c','#240b2e'];
+function diveColor(m){const i=zoneOf(m),a=skyColors[i],b=skyColors[Math.min(i+1,6)],f=Math.min(1,m/1000-i);return 'rgb('+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f)).join(',')+')'}
+// Mina: metros crescem para baixo. Torre: metros crescem para cima.
+const diveY=m=>(giants?-1:1)*m*PX;
+// Cenário: cada faixa de 1.000 m tem seus próprios desenhos.
+const svg=(w,h,body,extra='')=>'<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="'+(extra||'xMidYMid meet')+'" width="100%" height="100%">'+body+'</svg>';
+const R=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>';
+const C=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
+const P=(d,f,st='none',sw=0)=>'<path d="'+d+'" fill="'+f+'" stroke="'+st+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const windows=(x,y,w,h)=>{let o='';for(let a=x+6;a<x+w-8;a+=13)for(let b=y+10;b<y+h-8;b+=18)o+=R(a,b,6,9,(a*7+b*3)%5<2?'#ffe08a':'#1d3550');return o};
+const building=(x,y,w,h,f)=>R(x,y,w,h,f,3)+windows(x,y,w,h);
+const ART={
+ skyline:[400,340,[[0,170,60,'#35506e'],[55,90,50,'#2b4260'],[110,210,70,'#46627f'],[175,40,55,'#243a55'],[235,150,60,'#3b5775'],[300,110,45,'#2b4260'],[345,200,55,'#46627f']].map(([x,y,w,f])=>building(x,y,w,340-y,f)).join('')+R(0,328,400,12,'#3c7a3f')],
+ tower:[90,240,building(12,40,66,200,'#2e4766')+R(30,22,30,20,'#46627f')+R(43,0,4,24,'#c9d6e6')+C(45,3,3,'#ff5d5d')],
+ mountains:[400,260,P('M0 260L80 90L140 170L225 20L310 160L350 100L400 180V260Z','#4d5f7d')+P('M225 20L196 68L215 60L228 78L244 58L258 74ZM80 90L62 128L80 118L98 132ZM350 100L334 130L352 122L368 130Z','#fff')+P('M0 260L60 170L130 230L200 150L290 240L340 190L400 240V260Z','#35507a')],
+ balloon:[80,120,P('M40 4C10 4 4 34 12 52L32 84H48L68 52C76 34 70 4 40 4Z','#e8564f')+P('M40 4C26 14 24 50 34 84H46C56 50 54 14 40 4Z','#ffd166')+P('M33 84L35 100M47 84L45 100','none','#5a3b22',2)+R(31,100,18,15,'#9a6436',3)],
+ cloud:[140,60,C(40,38,20,'#fff')+C(70,28,26,'#fff')+C(102,38,19,'#fff')+R(20,38,100,20,'#fff',10)],
+ birds:[100,50,P('M5 20Q17 6 28 20Q39 6 51 20M45 40Q55 29 64 40Q73 29 84 40','none','#182a44',3)],
+ plane:[140,60,P('M6 34Q10 24 30 24H112L128 6H136L130 34Q126 42 110 42H22Q8 42 6 34Z','#eef2f8')+P('M62 36L40 58H52L90 36Z','#9fb0c8')+[40,54,68,82,96].map(x=>C(x,31,3,'#35507a')).join('')],
+ moon:[90,90,C(45,45,40,'#e9e6d5')+C(30,32,9,'#c9c5b0')+C(58,58,12,'#c9c5b0')+C(60,26,5,'#c9c5b0')],
+ planet:[140,90,C(70,45,32,'#d98e5a')+P('M42 34Q72 46 100 32','none','#f2c08a',6)+'<ellipse cx="70" cy="48" rx="64" ry="13" fill="none" stroke="#e8d9a8" stroke-width="4" transform="rotate(-10 70 48)"/>'],
+ satellite:[140,60,R(4,18,46,24,'#3f6fd1')+R(90,18,46,24,'#3f6fd1')+R(56,14,28,32,'#d5dbe6',5)+P('M50 30H56M84 30H90M70 14V3','none','#d5dbe6',3)+C(70,3,3,'#ff7a7a')],
+ rocket:[60,120,P('M30 4Q50 30 46 82H14Q10 30 30 4Z','#f1f3f8')+P('M14 62L2 96L16 86ZM46 62L58 96L44 86Z','#e8564f')+C(30,40,9,'#4a8fd0')+P('M20 84Q30 122 40 84Z','#ffb23e')],
+ ground:[400,190,R(0,0,400,162,'#8fd0ee')+C(340,42,26,'#ffd85a')+[50,150,285].map(x=>R(x-5,120,10,40,'#6b4424')+C(x,112,24,'#3f8c45')+C(x-18,128,15,'#4fa055')+C(x+18,128,15,'#357a3c')).join('')+R(0,160,400,30,'#4a9b45')+R(0,176,400,14,'#6b4424')],
+ mole:[120,90,'<ellipse cx="60" cy="48" rx="58" ry="40" fill="#2a1a10"/><ellipse cx="58" cy="54" rx="34" ry="26" fill="#6d5a55"/>'+C(84,48,18,'#6d5a55')+'<ellipse cx="102" cy="52" rx="9" ry="7" fill="#f2a0a8"/>'+C(86,42,2.5,'#111')+P('M42 72l-8 8M48 75l-5 9M76 72l6 9M82 70l10 6','none','#f2a0a8',4)+P('M70 26Q84 14 98 28Z','#ffd23f')+C(86,23,4,'#fff6b0')],
+ roots:[100,120,P('M50 0Q44 38 54 62T46 118M50 30Q26 42 20 74M53 56Q76 66 80 100M22 62L6 76','none','#b08a5e',5)],
+ worm:[110,50,P('M8 34Q24 6 40 30T72 30T100 22','none','#e58c8a',11)+C(100,19,2,'#3a1515')],
+ bone:[120,50,P('M22 25H98','none','#e8dcc0',11)+C(18,17,10,'#e8dcc0')+C(18,33,10,'#e8dcc0')+C(102,17,10,'#e8dcc0')+C(102,33,10,'#e8dcc0')],
+ ammonite:[90,90,C(45,45,40,'#b99f7a')+P('M45 45a6 6 0 0 1 10 6a13 13 0 0 1-24 0a21 21 0 0 1 30-25a30 30 0 0 1 2 46','none','#6d573c',5)],
+ skull:[130,80,P('M10 44Q18 12 62 14Q92 16 124 40L98 46L116 62L60 66Q18 68 10 44Z','#e8dcc0')+C(48,36,11,'#3c332e')+P('M70 50l6 10 7-10 7 10 7-11 7 9','none','#3c332e',3)],
+ cart:[150,100,P('M24 28H116L104 68H36Z','#8a5a35','#4a2f1c',4)+C(46,28,13,'#9aa3ad')+C(66,22,16,'#c9a646')+C(90,28,14,'#7f8993')+C(48,76,11,'#222')+C(94,76,11,'#222')+P('M0 90H150','none','#b9b2a8',5)+[12,42,72,102,132].map(x=>R(x,92,10,8,'#6b4424')).join('')],
+ beam:[130,130,R(10,14,13,116,'#8a5a35')+R(107,14,13,116,'#8a5a35')+R(0,4,130,15,'#a06a3f',3)+P('M65 19V44','none','#222',2)+C(65,56,20,'#ffcf5c55')+R(58,44,14,20,'#ffd76a',4)],
+ pick:[80,80,P('M20 70L58 20','none','#8a5a35',8)+P('M24 10Q56 4 72 38Q52 22 30 22Z','#aeb8c4')],
+ crystals:[130,110,P('M10 108L4 66L20 48L34 68L32 108Z','#9b7bff')+P('M36 108L34 30L56 4L76 32L70 108Z','#66e0d0')+P('M74 108L82 52L102 34L114 60L104 108Z','#e07bd8')+P('M56 4V108M20 48V108M102 34L94 108','none','#ffffff70',2)],
+ stalactites:[400,110,P('M0 0H400V12L370 60L345 14L300 100L270 12L235 45L200 10L160 108L128 14L95 52L60 12L30 80L0 16Z','#1b2430')],
+ lake:[400,90,P('M0 22Q50 6 100 22T200 22T300 22T400 22V90H0Z','#1f8fa8')+P('M20 46q25-9 50 0M210 62q25-9 50 0M310 40q20-8 40 0','none','#8fe3ef',3)],
+ fish:[90,50,P('M8 25Q34-2 64 25Q34 52 8 25Z','#d8d3f0')+P('M60 25L86 8V42Z','#d8d3f0')+C(22,22,3,'#222')],
+ lava:[400,120,P('M0 30Q50 8 100 30T200 30T300 30T400 30V120H0Z','#ff5a1f')+P('M0 55Q50 38 100 55T200 55T300 55T400 55V120H0Z','#ff9d1f')+[40,130,215,330].map((x,i)=>C(x,70+i%2*18,7+i,'#ffd84a')).join('')],
+ rocks:[120,90,P('M8 80L20 36L52 18L90 28L114 66L96 86H30Z','#1c0c0a')+P('M30 76L44 48L60 62L76 34M60 62L92 72','none','#ff7a1f',4)],
+ diamond:[100,90,P('M20 6H80L98 30L50 88L2 30Z','#a8f4ff','#fff',3)+P('M2 30H98M20 6L34 30L50 88L66 30L80 6M34 30L50 6L66 30','none','#4ab8d0',2)]
+};
+const zoneArt=giants?[['cloud','birds','cloud'],['tower','cloud','birds','tower'],['cloud','birds','plane'],['balloon','balloon','cloud','balloon'],['cloud','plane','cloud','cloud'],['moon','satellite','plane','rocket'],['planet','satellite','rocket','moon']]
+ :[['mole','roots','worm','mole','roots'],['bone','ammonite','skull','worm','mole'],['cart','beam','pick','cart','beam'],['crystals','crystals','ammonite','crystals'],['fish','crystals','fish','worm'],['rocks','rocks','bone'],['diamond','crystals','rocks','diamond']];
+const zoneStrips=giants?[['skyline',-170,340],['mountains',1850,420],['mountains',2400,360]]
+ :[['ground',0,200],['stalactites',3050,-110],['stalactites',4020,-110],['lake',4350,90],['lake',4850,90],['lava',5200,130],['lava',5650,130],['lava',6050,130]];
+function sceneWorld(lo,hi){
+  let o='';
+  // faixas de largura total: altura positiva apoia a base em m; negativa pendura o topo em m
+  for(const [n,m,h] of zoneStrips){if(m<lo-700||m>hi+700)continue;const [w,vh,body]=ART[n];
+    o+='<div class="diveStrip '+n+'" style="top:'+(diveY(m)-(h>0?h:0))+'px;height:'+Math.abs(h)+'px">'+svg(w,vh,body,n==='ground'||n==='skyline'?'xMidYMax slice':'none')+'</div>';}
+  for(let k=1;k<=55;k++){const m=k*135;if(m<lo||m>hi)continue;
+    const list=zoneArt[zoneOf(m)],n=list[k%list.length],[w,h,body]=ART[n],size=Math.round((n==='tower'?70:n==='cloud'?130:96)*(.85+k*7%5/10));
+    o+='<div class="diveArt '+n+'" style="top:'+(diveY(m)-size*h/w/2)+'px;width:'+size+'px;height:'+Math.round(size*h/w)+'px;'+(k%2?'left':'right')+':'+(2+k*11%19)+'%">'+svg(w,h,body)+'</div>';}
+  for(let m=Math.max(0,Math.floor(lo/500)*500);m<=Math.min(hi,7000);m+=500){
+    o+='<div class="diveMark" style="top:'+diveY(m)+'px">'+gemFormat(m)+' m</div>';
+    if(m%1000===0&&m<7000)o+='<span class="diveZone" style="top:'+diveY(m)+'px">'+gemLayers[m/1000][0]+'</span>';}
+  return o;
 }
-function sceneShell(m,body,kind,points=''){
-  return '<section class="worldStage '+(giants?'worldGiants':'worldIndie')+' '+kind+'" id="dive" style="background:'+worldColor(m)+'"><canvas id="worldCanvas" class="worldCanvas" aria-hidden="true"></canvas><div class="worldHUD"><span class="worldZone" id="worldZone">'+esc(gemLayers[zoneOf(m)][0])+'</span><div class="worldCabin" aria-hidden="true">'+symbol+'</div><span class="worldDistance" id="diveMeters">'+gemFormat(m)+' m</span>'+(points!==''?'<span class="worldPoints" id="divePoints">'+points+'</span>':'')+'</div><div class="worldOverlay">'+body+'</div></section>';
+const starAlpha=m=>giants?Math.max(0,Math.min(1,(m-3300)/2000)):0;
+function sceneBack(m,lo,hi){
+  let stars='';if(giants)for(let i=0;i<60;i++)stars+='<i style="left:'+(i*61%100)+'%;top:'+(i*37%100)+'%;animation-delay:-'+(i%9)*.3+'s"></i>';
+  return '<div class="diveStars" id="diveStars" style="opacity:'+starAlpha(m)+'">'+stars+'</div><div class="diveWorld" id="diveWorld" aria-hidden="true" style="transform:translateY('+(-diveY(m))+'px)">'+sceneWorld(lo,hi)+'</div>';
+}
+function quizScene(depth,panel){
+  return '<section class="dive quiz" style="background:'+diveColor(depth)+'">'+sceneBack(depth,depth-1000,depth+1800)+(giants?'':'<div class="diveRope"></div>')+'<div class="diveCabin" aria-hidden="true">'+(giants?'★':'◆')+'</div><div class="diveNow">'+gemFormat(depth)+' m</div><div class="quizPanel">'+panel+'</div></section>';
 }
 function diveScene(t,count){
- const to=gemTotal()*10,from=to-t.points*10,done=!!gemGame.seen,now=done?to:from;
- const track='<div class="worldTrack">'+gemCover(t)+'<div><strong>'+esc(t.name)+'</strong><small>'+esc(t.artist)+'</small></div></div>';
- const panel=done?'<div class="worldReveal" role="status"><h2>'+gemGrade(t.points)+' · +'+t.points+'</h2><p>'+gemFormat(t.streams)+' streams</p><button class="gemPrimary" id="gemNext">'+(count===gemLayers.length?'Ver resultado final':giants?'Próximo nível ↑':'Próximo nível ↓')+'</button><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a></div>':'<div class="worldReveal"><div class="worldMoving">'+(giants?'Subindo…':'Descendo…')+'</div><div class="worldProgress"><i id="worldProgress"></i></div><button id="diveSkip">Pular animação</button></div>';
- return sceneShell(now,track+panel,done?'worldArrived':'worldMovingStage','+'+(done?t.points:0)+' pontos');
+  const to=gemTotal()*10,from=to-t.points*10,done=!!gemGame.seen,now=done?to:from;
+  const dust=Array.from({length:14},(_,i)=>'<i style="left:'+(i*37%97)+'%;animation-delay:-'+(i*.23).toFixed(2)+'s"></i>').join('');
+  return '<section class="dive'+(done?' arrived':'')+'" id="dive" style="background:'+diveColor(now)+'">'+sceneBack(now,from-800,to+800)+'<div class="diveDust" aria-hidden="true">'+dust+'</div>'+(giants?'':'<div class="diveRope"></div>')+'<div class="diveCabin" aria-hidden="true">'+(giants?'★':'◆')+'</div>'+
+  '<div class="diveTrack">'+gemCover(t)+'<div><strong>'+esc(t.name)+'</strong><small>'+esc(t.artist)+'</small></div></div>'+
+  '<div class="diveHud"><span class="diveMeters" id="diveMeters">'+gemFormat(now)+' m</span><span class="divePoints" id="divePoints">+'+(done?t.points:0)+' pontos</span></div>'+
+  (done?'<div class="diveEnd" role="status"><h2>'+gemGrade(t.points)+' · +'+t.points+'</h2><p>'+gemFormat(t.streams)+' streams</p><button class="gemPrimary" id="gemNext">'+(count===gemLayers.length?'Ver resultado final':giants?'Próximo nível ↑':'Próximo nível ↓')+'</button><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a></div>':'<button class="diveSkip" id="diveSkip">Pular animação</button>')+'</section>';
 }
 function diveRun(t){
- const active=gemGame,to=gemTotal()*10,from=to-t.points*10,duration=1600+t.points*28;
- const finish=()=>{cancelAnimationFrame(diveFrame);if(gemGame!==active||!visible())return;active.seen=true;gemSave();gemDraw();D('gemNext')?.focus({preventScroll:true})};
- D('diveSkip').onclick=finish;
- window.scrollTo(0,D('dive').getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-8);
- if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){diveFrame=requestAnimationFrame(finish);return}
- let start=null;
- const step=time=>{
-   if(gemGame!==active||!visible()||!D('worldCanvas'))return;
-   start??=time;
-   const p=Math.min(1,Math.max(0,time-start-250)/duration),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round(from+(to-from)*e);
-   renderWorld(m);D('diveMeters').textContent=gemFormat(m)+' m';D('worldZone').textContent=gemLayers[zoneOf(m)][0];D('divePoints').textContent='+'+Math.round(t.points*e)+' pontos';D('worldProgress').style.width=Math.round(p*100)+'%';
-   if(time-start<duration+550)diveFrame=requestAnimationFrame(step);else finish();
- };
- diveFrame=requestAnimationFrame(step);
+  const active=gemGame,to=gemTotal()*10,from=to-t.points*10,duration=1600+t.points*28;
+  const finish=()=>{cancelAnimationFrame(diveFrame);if(gemGame!==active||!visible())return;active.seen=true;gemSave();gemDraw();D('gemNext')?.focus({preventScroll:true})};
+  D('diveSkip').onclick=finish;
+  window.scrollTo(0,D('dive').getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-8);
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){diveFrame=requestAnimationFrame(finish);return}
+  let start=null;
+  const step=time=>{
+    if(gemGame!==active||!visible()||!D('dive'))return;
+    start??=time;
+    const p=Math.min(1,Math.max(0,time-start-350)/duration),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round(from+(to-from)*e);
+    D('diveWorld').style.transform='translateY('+(-diveY(m))+'px)';D('dive').style.background=diveColor(m);D('diveStars').style.opacity=starAlpha(m);
+    D('diveMeters').textContent=gemFormat(m)+' m';D('divePoints').textContent='+'+Math.round(t.points*e)+' pontos';
+    if(time-start<duration+750)diveFrame=requestAnimationFrame(step);else finish();
+  };
+  diveFrame=requestAnimationFrame(step);
 }
-function gemDraw(){cancelAnimationFrame(diveFrame);clearTimeout(gemSearchTimer);gemSeq++;if(!visible())return;worldObserver?.disconnect();worldObserver=null;gemsRoot.classList.toggle('giantsTheme',giants);const started=!!gemGame,count=gemGame?.picks.length||0,finished=started&&count===gemLayers.length&&!gemGame.reveal,pending=!!gemGame?.reveal&&!gemGame.seen,shown=gemGame?gemGame.picks.slice(0,pending?count-1:count):[],total=shown.reduce((a,t)=>a+t.points,0),depth=total*10,layer=zoneOf(depth),record=pending&&gemBest===gemTotal()&&count===gemLayers.length?'—':gemFormat(gemBest);
+function gemDraw(){cancelAnimationFrame(diveFrame);clearTimeout(gemSearchTimer);gemSeq++;if(!visible())return;gemsRoot.classList.toggle('giantsTheme',giants);const started=!!gemGame,count=gemGame?.picks.length||0,finished=started&&count===gemLayers.length&&!gemGame.reveal,pending=!!gemGame?.reveal&&!gemGame.seen,shown=gemGame?gemGame.picks.slice(0,pending?count-1:count):[],total=shown.reduce((a,t)=>a+t.points,0),depth=total*10,layer=zoneOf(depth),record=pending&&gemBest===gemTotal()&&count===gemLayers.length?'—':gemFormat(gemBest);
 const title=giants?'Mainstream Giants':'Indie Gems',action=giants?'Começar a subida ↑':'Começar a mineração ↓';
 gemsRoot.innerHTML='<section class="gemHero"><div class="gemHeroArt" aria-hidden="true">'+Array.from({length:3},()=>'<i class="'+(giants?'giantTower':'gemCrystal')+'"></i>').join('')+'</div><div class="gemKicker">'+(giants?'O caminho até o topo':'Exploração musical')+'</div><h1>'+title+'</h1><p>'+(giants?'Conquiste uma torre de sucessos musicais. Quanto mais streams uma faixa tem, mais pontos você ganha.':'Desça pela mina e descubra faixas escondidas. Quanto menos streams, mais pontos você ganha.')+'</p>'+(!started?'<button class="gemPrimary" id="gemStart">'+action+'</button>':'')+'</section><div class="gemStats"><div class="gemStat"><small>Pontos</small><strong>'+gemFormat(total)+'</strong></div><div class="gemStat"><small>'+(giants?'Hits coletados':'Gemas coletadas')+'</small><strong>'+shown.length+'/7</strong></div><div class="gemStat"><small>Recorde pessoal</small><strong>'+record+'</strong></div></div>';
 const mapOrder=gemLayers.map((l,i)=>({l,i}));if(giants)mapOrder.reverse();
@@ -418,11 +414,9 @@ let content='';
 if(!started){content='<section class="gemBox"><h2>'+(giants?'Escolha os maiores sucessos':'Encontre o que poucos ouviram')+'</h2><p>A cada nível, escolha um desafio de título, década ou artista. Pesquise uma música no catálogo. Você tem sete chances de fazer a maior pontuação possível.</p><p>'+(giants?'Selecione as músicas mais ouvidas que se encaixem no tema.':'O segredo é encontrar faixas raras que realmente se encaixem no tema.')+'</p></section>'}
 else if(gemGame.reveal){content=diveScene(gemGame.picks[count-1],count)}
 else if(finished){let best=gemGame.picks.reduce((a,b)=>giants?(a.streams>=b.streams?a:b):(a.streams<=b.streams?a:b));content='<section class="gemBox gemEnd"><div class="gemStone" aria-hidden="true">'+[symbol,symbol,symbol].join(' ')+'</div><h2>'+(giants?'Subida concluída!':'Mergulho na mina concluído!')+'</h2><strong>'+gemFormat(gemTotal())+'</strong><p>pontos de 700 possíveis · '+gemFormat(gemTotal()*10)+' m</p><p>'+(giants?'Maior sucesso: ':'Gema mais rara: ')+'<b>'+esc(best.name)+'</b> · '+esc(best.artist)+' · '+gemFormat(best.streams)+' streams</p><button class="gemPrimary" id="gemAgain">'+(giants?'Nova subida':'Nova exploração')+'</button></section>'}
-else{let selected=gemGame.chosen;content='<section class="gemBox"><div class="gemProgress"><span>Nível '+(count+1)+' de 7 · '+gemLayers[layer][0]+'</span><strong>'+gemFormat(depth)+' m</strong></div><div class="gemProgressBar"><i style="width:'+Math.round(count/7*100)+'%"></i></div><h2>Escolha um desafio</h2><div class="gemThemes">'+gemGame.options.map((c,i)=>'<button class="gemTheme" data-gem-theme="'+i+'" aria-pressed="'+(selected===i)+'" '+(gemPickBusy?'disabled':'')+'><small>'+gemTypeLabel[c.type]+'</small>'+esc(c.title)+'</button>').join('')+'</div><div class="gemFoot"><button id="gemReroll" '+(gemGame.rerolled||gemPickBusy?'disabled':'')+'>'+(gemGame.rerolled?'Temas já trocados':'Trocar temas (1 por nível)')+'</button></div>'+(selected!==null?'<label class="gemSearch">Buscar música ou artista<input id="gemSearch" autocomplete="off" placeholder="Digite pelo menos 3 caracteres" value="'+esc(gemQuery)+'" '+(gemPickBusy?'disabled':'')+'></label><div class="gemResults" id="gemMatches" aria-live="polite"></div>':'<p>Selecione uma das opções para começar a busca.</p>')+'<p id="gemStatus" class="gemMsg '+(gemError?'gemError':'')+'" role="status">'+esc(gemMessage)+'</p></section>'}
-if(started&&!gemGame.reveal)content=sceneShell(depth,content,finished?'worldFinal':'worldQuestion');
+else{let selected=gemGame.chosen;content=quizScene(depth,'<div class="gemProgress"><span>Nível '+(count+1)+' de 7 · '+gemLayers[layer][0]+'</span><strong>'+gemFormat(depth)+' m</strong></div><div class="gemProgressBar"><i style="width:'+Math.round(count/7*100)+'%"></i></div><h2>Escolha um desafio</h2><div class="gemThemes">'+gemGame.options.map((c,i)=>'<button class="gemTheme" data-gem-theme="'+i+'" aria-pressed="'+(selected===i)+'" '+(gemPickBusy?'disabled':'')+'><small>'+gemTypeLabel[c.type]+'</small>'+esc(c.title)+'</button>').join('')+'</div><div class="gemFoot"><button id="gemReroll" '+(gemGame.rerolled||gemPickBusy?'disabled':'')+'>'+(gemGame.rerolled?'Temas já trocados':'Trocar temas (1 por nível)')+'</button></div>'+(selected!==null?'<label class="gemSearch">Buscar música ou artista<input id="gemSearch" autocomplete="off" placeholder="Digite pelo menos 3 caracteres" value="'+esc(gemQuery)+'" '+(gemPickBusy?'disabled':'')+'></label><div class="gemResults" id="gemMatches" aria-live="polite"></div>':'<p>Selecione uma das opções para começar a busca.</p>')+'<p id="gemStatus" class="gemMsg '+(gemError?'gemError':'')+'" role="status">'+esc(gemMessage)+'</p>')}
 if(started&&!finished&&!pending)content+='<div class="gemFoot"><button id="gemReset" '+(gemPickBusy?'disabled':'')+'>'+(giants?'Reiniciar subida':'Reiniciar exploração')+'</button></div>';
 gemsRoot.innerHTML+='<div class="gemLayout"><div>'+content+'</div><aside>'+map+finds+rules+'</aside></div>';
-if(D('worldCanvas')){renderWorld(depth);if(typeof ResizeObserver==='function'){worldObserver=new ResizeObserver(()=>{if(visible())renderWorld(sceneMeters)});worldObserver.observe(D('dive'))}}
 if(D('gemStart'))D('gemStart').onclick=gemNew;if(D('gemAgain'))D('gemAgain').onclick=gemNew;
 if(D('gemReset'))D('gemReset').onclick=()=>{if(!gemPickBusy&&confirm('Abandonar esta exploração e começar outra?'))gemNew()};
 if(D('gemNext'))D('gemNext').onclick=gemAdvance;
