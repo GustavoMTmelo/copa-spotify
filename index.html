@@ -149,17 +149,31 @@ $('redirectDisplay').textContent=redirectURI;
 #gemsApp.giantsTheme .gemLoot small{color:#e2c8a1}
 #gemsApp.giantsTheme .gemResult{border-color:#53442e}
 #gemsApp.giantsTheme .gemResult .gemCover,#gemsApp.giantsTheme .gemLoot .gemCover{background:#4c3c28;color:#ffd282}
-.gemTravel{position:relative;overflow:hidden;text-align:center;min-height:250px;padding:22px 16px;background:#101c19;border:1px solid var(--gline);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate}
-.giantsTheme .gemTravel{background:#282118}.gemTravelShaft{position:relative;width:min(230px,80%);height:140px;overflow:hidden;border-left:3px solid var(--gline);border-right:3px solid var(--gline);background:#0c1916;margin-bottom:12px}
-.giantsTheme .gemTravelShaft{background:#201910}.gemTravelShaft:before{content:"";position:absolute;inset:-160px 0;background:repeating-linear-gradient(0deg,transparent 0 27px,#3e695a 28px 31px,transparent 32px 47px);animation:shaftDown 1.45s linear both;opacity:.65}
-.giantsTheme .gemTravelShaft:before{background:repeating-linear-gradient(0deg,transparent 0 26px,#a1804e 27px 30px,transparent 31px 46px);animation:shaftUp 1.45s linear both}
-.gemTravelShaft:after{content:"";position:absolute;inset:0 16%;border-left:2px dashed var(--gem);border-right:2px dashed var(--gem);opacity:.25}
-.gemCabin{position:absolute;z-index:1;display:grid;place-items:center;width:78px;height:56px;left:calc(50% - 39px);top:calc(50% - 28px);border-radius:7px;border:2px solid var(--gem);background:#213d34;box-shadow:0 0 22px #80e0b966;color:var(--gem);font-size:28px;font-weight:800;animation:cabinDown 1.45s ease-in-out both}
-.giantsTheme .gemCabin{background:#624827;box-shadow:0 0 22px #ffd28266;animation:cabinUp 1.45s ease-in-out both}
-.gemTravel h2{margin:0 0 8px;color:var(--gem)}.gemTravel p{margin:0;font-size:14px;font-variant-numeric:tabular-nums}.gemTravel .gemTravelMeter{width:min(250px,90%);height:5px;background:var(--gline);border-radius:10px;overflow:hidden;margin-top:16px}.gemTravelMeter i{display:block;width:100%;height:100%;background:var(--gem);transform-origin:left;animation:travelMeter 1.45s linear both}
-@keyframes shaftDown{from{transform:translateY(90px)}to{transform:translateY(-90px)}}@keyframes shaftUp{from{transform:translateY(-90px)}to{transform:translateY(90px)}}@keyframes cabinDown{0%{transform:translateY(-60px)}40%,65%{transform:translateY(0)}100%{transform:translateY(60px)}}@keyframes cabinUp{0%{transform:translateY(60px)}40%,65%{transform:translateY(0)}100%{transform:translateY(-60px)}}@keyframes travelMeter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dive{--gem:#83e5c4;position:relative;overflow:hidden;isolation:isolate;height:clamp(430px,68vh,540px);border:1px solid var(--gline);border-radius:16px;text-align:center;background:#173a30}
+.giantsTheme .dive{--gem:#ffd282}
+.diveWorld{position:absolute;left:0;right:0;top:50%;height:0;z-index:-1;will-change:transform}
+.diveMark{position:absolute;left:0;right:0;border-top:1px dashed #ffffff30;font-size:11px;color:#ffffffa0;text-align:right;padding:2px 10px;font-variant-numeric:tabular-nums}
+.diveZone{position:absolute;left:10px;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gem);background:#0009;padding:5px 10px;border-radius:20px}
+.diveThing{position:absolute;display:block;width:var(--w);height:var(--w);background:conic-gradient(#b7ffe1,#2c8b77,#7ee5cd,#164a4c,#b7ffe1);clip-path:polygon(50% 0,100% 32%,82% 100%,18% 100%,0 32%);opacity:.55}
+.giantsTheme .diveThing{height:calc(var(--w) * .45);background:#fff;clip-path:none;border-radius:40px;opacity:.2;box-shadow:12px -9px 0 -2px #fff,-10px -5px 0 -4px #fff}
+.diveDust{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.diveDust i{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;border:1px solid #ffffff90;animation:dustUp 1.8s linear infinite}
+.giantsTheme .diveDust i{bottom:auto;top:-30px;width:2px;height:26px;border:0;border-radius:2px;background:#ffffff55;animation:dustDown .9s linear infinite}
+.dive.arrived .diveDust{display:none}
+.diveRope{position:absolute;left:50%;top:0;height:calc(50% - 30px);border-left:2px solid #ffffff50}
+.diveCabin{position:absolute;left:50%;top:50%;width:68px;height:60px;margin:-30px 0 0 -34px;border:2px solid var(--gem);border-radius:14px 14px 22px 22px;background:#10251fdd;box-shadow:0 0 30px var(--gem);display:grid;place-items:center;font-size:28px;color:var(--gem);animation:cabinSway 1.2s ease-in-out infinite alternate}
+.diveTrack{position:absolute;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;text-align:left;background:#000a;border-radius:12px;padding:10px}
+.diveTrack div{min-width:0;overflow-wrap:anywhere}.diveTrack small{display:block;color:#ccc}
+.diveTrack .gemCover{width:48px;height:48px;flex:none;object-fit:cover;border-radius:6px;display:grid;place-items:center;background:#333}
+.diveHud{position:absolute;top:92px;left:0;right:0;text-shadow:0 2px 8px #000}
+.diveMeters{display:block;font-size:clamp(36px,8vw,58px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.divePoints{display:block;font-size:26px;font-weight:900;color:var(--gem);font-variant-numeric:tabular-nums}
+.diveEnd{position:absolute;left:12px;right:12px;bottom:12px;background:#000c;border:1px solid var(--gem);border-radius:14px;padding:14px;animation:gemReveal .5s ease both}
+.diveEnd h2{margin:0;color:var(--gem);font-size:26px}.diveEnd p{margin:4px 0 10px;font-size:13px;color:#ddd}.diveEnd a{color:var(--gem);font-size:13px;display:inline-block;margin:0 8px}
+.diveSkip{position:absolute;right:12px;bottom:12px;font-size:12px;background:#000a}
+@keyframes dustUp{to{transform:translateY(-580px)}}@keyframes dustDown{to{transform:translateY(600px)}}@keyframes cabinSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .gemScoreTable{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums;font-size:12px}.gemScoreTable td,.gemScoreTable th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--gline)}.gemScoreTable td:last-child,.gemScoreTable th:last-child{text-align:right;color:var(--gem)}
-@media(prefers-reduced-motion:reduce){.gemTravelShaft:before,.gemCabin,.gemTravelMeter i{animation:none}}
+@media(prefers-reduced-motion:reduce){.diveDust{display:none}.diveCabin,.diveEnd{animation:none}}
 </style>
 <main id="draftApp" hidden></main>
 <main id="gemsApp" hidden></main>
@@ -227,8 +241,8 @@ D('draftSearch').oninput=e=>{query=e.target.value;clearTimeout(timer);let seq=++
 
 }
 // Solo modes share the same challenge engine, with independent saved games.
-const indieLayers=[['Entrada da mina',0],['Veios de cobre',50],['Gruta de quartzo',150],['Galeria de ametista',300],['Câmara de esmeralda',500],['Abismo de safira',800],['Núcleo de diamante',1200]];
-const giantLayers=[['Entrada da torre',0],['Primeiros andares',50],['Mirante urbano',150],['Terraço da fama',300],['Acima das nuvens',500],['Arranha-céu dos hits',800],['Topo dos gigantes',1200]];
+const indieLayers=[['Entrada da mina',0],['Veios de cobre',1000],['Gruta de quartzo',2000],['Galeria de ametista',3000],['Câmara de esmeralda',4000],['Abismo de safira',5000],['Núcleo de diamante',6000]];
+const giantLayers=[['Entrada da torre',0],['Primeiros andares',1000],['Mirante urbano',2000],['Terraço da fama',3000],['Acima das nuvens',4000],['Arranha-céu dos hits',5000],['Topo dos gigantes',6000]];
 const scoreThresholds=[100000,1000000,100000000,1000000000];
 const scoreTiers=[10,20,50,80,100];
 function soloScore(streams,giants){const tier=scoreThresholds.filter(n=>streams>=n).length;return scoreTiers[giants?tier:4-tier]}
@@ -244,7 +258,7 @@ let gemBlocked=0;const gemCache=new Map();let gemBusy=false;
 function createSoloGame(giants){
 const gemsRoot=D('gemsApp'),gemStore=giants?'copa-mainstream-giants-v1':'copa-indie-gems-v2',gemLayers=giants?giantLayers:indieLayers,visible=()=>!gemsRoot.hidden&&soloMode===(giants?'giants':'gems');
 const symbol=giants?'★':'◆';
-let gemGame=null,gemBest=0,gemSearchTimer,gemSeq=0,gemQuery='',gemPickBusy=false,gemMessage='',gemError=false,travel=null,travelTimer=null;
+let gemGame=null,gemBest=0,gemSearchTimer,gemSeq=0,gemQuery='',gemPickBusy=false,gemMessage='',gemError=false,diveFrame=0;
 try{let saved=JSON.parse(localStorage.getItem(gemStore)||'null'),legacy=false;if(!saved&&!giants){saved=JSON.parse(localStorage.getItem('copa-indie-gems-v1')||'null');legacy=!!saved}if(saved&&!legacy&&Number.isSafeInteger(saved.best)&&saved.best>=0&&saved.best<=700)gemBest=saved.best;if(saved?.game&&Array.isArray(saved.game.picks)&&saved.game.picks.length<=gemLayers.length&&saved.game.picks.every(t=>scoreValue(t.streams)!==null)&&Array.isArray(saved.game.options)&&saved.game.options.length===3){gemGame=saved.game;gemGame.picks.forEach(t=>t.points=soloScore(t.streams,giants));if(gemGame.picks.length===gemLayers.length)gemBest=Math.max(gemBest,gemGame.picks.reduce((a,t)=>a+t.points,0))}if(legacy)gemSave()}catch{}
 function gemSave(){try{localStorage.setItem(gemStore,JSON.stringify({game:gemGame,best:gemBest}))}catch{}}
 const gemFormat=n=>Number(n).toLocaleString('pt-BR');
@@ -253,7 +267,7 @@ const gemGrade=n=>(giants?{10:'Novidade',20:'Em alta',50:'Sucesso',80:'Super-hit
 const gemTotal=()=>gemGame?.picks.reduce((s,t)=>s+t.points,0)||0;
 const gemCatKey=c=>c.type+':'+(c.value??'');
 function gemOptions(){const used=new Set(gemGame?.used||[]);return gemPools.map(pool=>{let avail=pool.filter(c=>!used.has(gemCatKey(c)));if(!avail.length)avail=pool;return avail[Math.floor(Math.random()*avail.length)]})}
-function gemNew(){clearTimeout(travelTimer);travel=null;clearTimeout(gemSearchTimer);gemSeq++;gemGame={picks:[],options:[],chosen:null,used:[],reveal:false,rerolled:false};gemGame.options=gemOptions();gemQuery='';gemMessage='';gemError=false;gemSave();gemDraw()}
+function gemNew(){cancelAnimationFrame(diveFrame);clearTimeout(gemSearchTimer);gemSeq++;gemGame={picks:[],options:[],chosen:null,used:[],reveal:false,rerolled:false};gemGame.options=gemOptions();gemQuery='';gemMessage='';gemError=false;gemSave();gemDraw()}
 function gemSetMessage(msg,err=false){gemMessage=msg;gemError=err;const el=visible()?D('gemStatus'):null;if(el){el.textContent=msg;el.classList.toggle('gemError',err)}}
 function gemArtistsOf(t){return t.artistNames?.length?t.artistNames:[t.artist]}
 function gemTitleHasWord(name,value){const v=norm(value);return (norm(name).match(/[\p{L}\p{N}]+/gu)||[]).includes(v)}
@@ -275,34 +289,69 @@ function gemShowMatches(rows){const el=D('gemMatches');if(!el||!gemGame||gemGame
 async function gemSearch(q,seq){if(seq!==gemSeq||!visible()||!D('gemMatches'))return;if(gemBusy){gemSearchTimer=setTimeout(()=>gemSearch(q,seq),250);return}if(Date.now()<gemBlocked){D('gemMatches').textContent=gemWaitText();return}let key=norm(q);if(gemCache.has(key)){gemShowMatches(gemCache.get(key));return}gemBusy=true;try{D('gemMatches').textContent='Explorando o catálogo…';let data=await serviceFetch('search',{q});let rows=(data.results||[]).filter(t=>t.kind==='track'&&/^[A-Za-z0-9]{22}$/.test(t.id)&&t.name&&t.subtitle).map(gemNormalize);if(gemCache.size>=80)gemCache.delete(gemCache.keys().next().value);gemCache.set(key,rows);if(seq===gemSeq&&visible())gemShowMatches(rows)}catch(e){if(e.retryAfter)gemBlocked=Date.now()+e.retryAfter*1000;if(seq===gemSeq&&visible()&&D('gemMatches'))D('gemMatches').textContent=e.retryAfter?gemWaitText():e.message}finally{gemBusy=false}}
 async function gemPick(t){if(gemPickBusy||!gemGame||gemGame.reveal||gemGame.chosen===null)return;const active=gemGame,c=active.options[active.chosen];let reason=gemValidity(t,c);if(reason&&reason!=='Verificar ano')return;if(Date.now()<gemBlocked){gemSetMessage(gemWaitText(),true);return}gemPickBusy=true;gemSetMessage(giants?'Verificando a faixa e seu total de streams…':'Verificando a faixa e procurando a gema…');D('gemSearch').disabled=true;gemsRoot.querySelectorAll('[data-gem-result], [data-gem-theme], #gemReroll, #gemReset').forEach(b=>b.disabled=true);
 try{if(reason==='Verificar ano'){const year=await gemLookupYear(t);if(year===null)throw Error('Não foi possível confirmar o ano de lançamento. Escolha outra música ou outro desafio.');t={...t,year};if(gemValidity(t,c))throw Error('A faixa é de '+year+' e está fora da década escolhida.')}
- let d=await serviceFetch('streams',{id:t.id});if(d.trackId!==t.id||scoreValue(d.streams)===null)throw Error('O serviço não retornou um total de streams válido para esta faixa. Tente outra música.');if(gemGame!==active)return;active.picks.push({...t,streams:d.streams,points:gemScore(d.streams),challenge:c.title});active.used.push(...active.options.map(gemCatKey));active.reveal=true;if(active.picks.length===gemLayers.length)gemBest=Math.max(gemBest,gemTotal());gemQuery='';gemSetMessage('');gemSave();
+ let d=await serviceFetch('streams',{id:t.id});if(d.trackId!==t.id||scoreValue(d.streams)===null)throw Error('O serviço não retornou um total de streams válido para esta faixa. Tente outra música.');if(gemGame!==active)return;active.picks.push({...t,streams:d.streams,points:gemScore(d.streams),challenge:c.title});active.used.push(...active.options.map(gemCatKey));active.reveal=true;active.seen=false;if(active.picks.length===gemLayers.length)gemBest=Math.max(gemBest,gemTotal());gemQuery='';gemSetMessage('');gemSave();
 }catch(e){if(e.retryAfter)gemBlocked=Date.now()+e.retryAfter*1000;gemSetMessage(e.retryAfter?gemWaitText():e.message,true)}finally{gemPickBusy=false;if(visible())gemDraw()}}
-function gemAdvance(count){
-  if(travel)return;gemGame.reveal=false;gemGame.chosen=null;gemGame.rerolled=false;
-  if(count<gemLayers.length){gemGame.options=gemOptions();travel={from:gemLayers[count-1],to:gemLayers[count]};}
-  gemSave();gemDraw();
-  if(travel){const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;travelTimer=setTimeout(()=>{travel=null;if(visible())gemDraw()},reduced?60:1500)}
+function gemAdvance(){
+  gemGame.reveal=false;gemGame.chosen=null;gemGame.rerolled=false;
+  if(gemGame.picks.length<gemLayers.length)gemGame.options=gemOptions();
+  gemSave();gemDraw();gemsRoot.querySelector('.gemLayout')?.scrollIntoView({block:'start'});
 }
-function gemDraw(){clearTimeout(gemSearchTimer);gemSeq++;if(!visible())return;gemsRoot.classList.toggle('giantsTheme',giants);const started=!!gemGame,count=gemGame?.picks.length||0,finished=started&&count===gemLayers.length&&!gemGame.reveal,layer=Math.min(count,gemLayers.length-1),currentLayer=gemGame?.reveal?count-1:layer;
+const PX=.8,zoneOf=m=>Math.min(gemLayers.length-1,Math.floor(m/1000));
+const skyColors=giants?['#8a5a35','#70476b','#41518f','#27639f','#1b3a78','#111c4a','#05060f']:['#3b2b1c','#4a2d1d','#23444a','#392957','#104638','#112a5c','#07141f'];
+function diveColor(m){const i=zoneOf(m),a=skyColors[i],b=skyColors[Math.min(i+1,6)],f=Math.min(1,m/1000-i);return 'rgb('+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f)).join(',')+')'}
+// Mina: metros crescem para baixo. Torre: metros crescem para cima.
+const diveY=m=>(giants?-1:1)*m*PX;
+function diveScene(t,count){
+  const to=gemTotal()*10,from=to-t.points*10,done=!!gemGame.seen,now=done?to:from;
+  let world='';
+  for(let m=Math.max(0,Math.floor((from-500)/100)*100);m<=to+500;m+=100){
+    world+='<div class="diveMark" style="top:'+diveY(m)+'px">'+gemFormat(m)+' m</div>';
+    if(m%1000===0&&m<7000)world+='<span class="diveZone" style="top:'+diveY(m)+'px">'+gemLayers[m/1000][0]+'</span>';
+    const k=m/100;world+='<i class="diveThing" style="--w:'+(22+k*13%30)+'px;top:'+diveY(m+45)+'px;'+(k%2?'left':'right')+':'+(3+k*7%22)+'%"></i>';
+  }
+  const dust=Array.from({length:14},(_,i)=>'<i style="left:'+(i*37%97)+'%;animation-delay:-'+(i*.23).toFixed(2)+'s"></i>').join('');
+  return '<section class="dive'+(done?' arrived':'')+'" id="dive" style="background:'+diveColor(now)+'"><div class="diveWorld" id="diveWorld" style="transform:translateY('+(-diveY(now))+'px)">'+world+'</div><div class="diveDust" aria-hidden="true">'+dust+'</div>'+(giants?'':'<div class="diveRope"></div>')+'<div class="diveCabin" aria-hidden="true">'+(giants?'★':'◆')+'</div>'+
+  '<div class="diveTrack">'+gemCover(t)+'<div><strong>'+esc(t.name)+'</strong><small>'+esc(t.artist)+'</small></div></div>'+
+  '<div class="diveHud"><span class="diveMeters" id="diveMeters">'+gemFormat(now)+' m</span><span class="divePoints" id="divePoints">+'+(done?t.points:0)+' pontos</span></div>'+
+  (done?'<div class="diveEnd" role="status"><h2>'+gemGrade(t.points)+' · +'+t.points+'</h2><p>'+gemFormat(t.streams)+' streams</p><button class="gemPrimary" id="gemNext">'+(count===gemLayers.length?'Ver resultado final':giants?'Próximo nível ↑':'Próximo nível ↓')+'</button><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a></div>':'<button class="diveSkip" id="diveSkip">Pular animação</button>')+'</section>';
+}
+function diveRun(t){
+  const active=gemGame,to=gemTotal()*10,from=to-t.points*10,duration=1600+t.points*28;
+  const finish=()=>{cancelAnimationFrame(diveFrame);if(gemGame!==active||!visible())return;active.seen=true;gemSave();gemDraw();D('gemNext')?.focus({preventScroll:true})};
+  D('diveSkip').onclick=finish;
+  window.scrollTo(0,D('dive').getBoundingClientRect().top+window.scrollY-document.querySelector('header').offsetHeight-8);
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){diveFrame=requestAnimationFrame(finish);return}
+  let start=null;
+  const step=time=>{
+    if(gemGame!==active||!visible()||!D('dive'))return;
+    start??=time;
+    const p=Math.min(1,Math.max(0,time-start-350)/duration),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round(from+(to-from)*e);
+    D('diveWorld').style.transform='translateY('+(-diveY(m))+'px)';D('dive').style.background=diveColor(m);
+    D('diveMeters').textContent=gemFormat(m)+' m';D('divePoints').textContent='+'+Math.round(t.points*e)+' pontos';
+    if(time-start<duration+750)diveFrame=requestAnimationFrame(step);else finish();
+  };
+  diveFrame=requestAnimationFrame(step);
+}
+function gemDraw(){cancelAnimationFrame(diveFrame);clearTimeout(gemSearchTimer);gemSeq++;if(!visible())return;gemsRoot.classList.toggle('giantsTheme',giants);const started=!!gemGame,count=gemGame?.picks.length||0,finished=started&&count===gemLayers.length&&!gemGame.reveal,pending=!!gemGame?.reveal&&!gemGame.seen,shown=gemGame?gemGame.picks.slice(0,pending?count-1:count):[],total=shown.reduce((a,t)=>a+t.points,0),depth=total*10,layer=zoneOf(depth),record=pending&&gemBest===gemTotal()&&count===gemLayers.length?'—':gemFormat(gemBest);
 const title=giants?'Mainstream Giants':'Indie Gems',action=giants?'Começar a subida ↑':'Começar a mineração ↓';
-gemsRoot.innerHTML='<section class="gemHero"><div class="gemHeroArt" aria-hidden="true">'+Array.from({length:3},()=>'<i class="'+(giants?'giantTower':'gemCrystal')+'"></i>').join('')+'</div><div class="gemKicker">'+(giants?'O caminho até o topo':'Exploração musical')+'</div><h1>'+title+'</h1><p>'+(giants?'Conquiste uma torre de sucessos musicais. Quanto mais streams uma faixa tem, mais pontos você ganha.':'Desça pela mina e descubra faixas escondidas. Quanto menos streams, mais pontos você ganha.')+'</p>'+(!started?'<button class="gemPrimary" id="gemStart">'+action+'</button>':'')+'</section><div class="gemStats"><div class="gemStat"><small>Pontos</small><strong>'+gemFormat(gemTotal())+'</strong></div><div class="gemStat"><small>'+(giants?'Hits coletados':'Gemas coletadas')+'</small><strong>'+count+'/7</strong></div><div class="gemStat"><small>Recorde pessoal</small><strong>'+gemFormat(gemBest)+'</strong></div></div>';
+gemsRoot.innerHTML='<section class="gemHero"><div class="gemHeroArt" aria-hidden="true">'+Array.from({length:3},()=>'<i class="'+(giants?'giantTower':'gemCrystal')+'"></i>').join('')+'</div><div class="gemKicker">'+(giants?'O caminho até o topo':'Exploração musical')+'</div><h1>'+title+'</h1><p>'+(giants?'Conquiste uma torre de sucessos musicais. Quanto mais streams uma faixa tem, mais pontos você ganha.':'Desça pela mina e descubra faixas escondidas. Quanto menos streams, mais pontos você ganha.')+'</p>'+(!started?'<button class="gemPrimary" id="gemStart">'+action+'</button>':'')+'</section><div class="gemStats"><div class="gemStat"><small>Pontos</small><strong>'+gemFormat(total)+'</strong></div><div class="gemStat"><small>'+(giants?'Hits coletados':'Gemas coletadas')+'</small><strong>'+shown.length+'/7</strong></div><div class="gemStat"><small>Recorde pessoal</small><strong>'+record+'</strong></div></div>';
 const mapOrder=gemLayers.map((l,i)=>({l,i}));if(giants)mapOrder.reverse();
-const map='<section class="gemBox"><h2>'+(giants?'Mapa da torre':'Mapa da mina')+'</h2><div class="gemMap">'+mapOrder.map(({l,i})=>'<div class="gemLevel '+(i<count?'done':started&&i===currentLayer&&!finished?'active':'')+'"><span class="gemNode">'+(i<count?symbol:i+1)+'</span><div><b>'+l[0]+'</b><small>'+gemFormat(l[1])+' m</small></div>'+(i<count?'<span class="gemMapScore">+'+gemFormat(gemGame.picks[i].points)+'</span>':'')+'</div>').join('')+'</div></section>';
-const finds=count?'<section class="gemBox"><h2>'+(giants?'Coleção de hits':'Inventário')+'</h2><div class="gemList">'+gemGame.picks.map(t=>'<div class="gemFind"><span aria-hidden="true">'+symbol+'</span><div><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(t.name)+'</strong></a><small>'+esc(t.artist)+' · '+gemFormat(t.streams)+' streams</small></div><b>+'+gemFormat(t.points)+'</b></div>').join('')+'</div></section>':'';
+const map='<section class="gemBox"><h2>'+(giants?'Mapa da torre':'Mapa da mina')+'</h2><div class="gemMap">'+mapOrder.map(({l,i})=>'<div class="gemLevel '+(started&&i<layer?'done':started&&i===layer?'active':'')+'"><span class="gemNode">'+(started&&i<layer?symbol:i+1)+'</span><div><b>'+l[0]+'</b><small>'+gemFormat(l[1])+' m</small></div>'+(started&&i===layer?'<span class="gemMapScore">você: '+gemFormat(depth)+' m</span>':'')+'</div>').join('')+'</div></section>';
+const finds=shown.length?'<section class="gemBox"><h2>'+(giants?'Coleção de hits':'Inventário')+'</h2><div class="gemList">'+shown.map(t=>'<div class="gemFind"><span aria-hidden="true">'+symbol+'</span><div><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(t.name)+'</strong></a><small>'+esc(t.artist)+' · '+gemFormat(t.streams)+' streams</small></div><b>+'+gemFormat(t.points)+'</b></div>').join('')+'</div></section>':'';
 const ranges=['Menos de 100 mil','100 mil a < 1 milhão','1 milhão a < 100 milhões','100 milhões a < 1 bilhão','1 bilhão ou mais'];
-const rules='<section class="gemBox gemRules"><details><summary>Como funciona a pontuação?</summary><p>São sete níveis, uma faixa por nível. Escolha um dos três desafios oferecidos. Não vale repetir faixas. A pontuação máxima é 700.</p><table class="gemScoreTable"><thead><tr><th>Streams</th><th>Pontos</th></tr></thead><tbody>'+ranges.map((r,i)=>'<tr><td>'+esc(r)+'</td><td>'+scoreTiers[giants?i:4-i]+'</td></tr>').join('')+'</tbody></table><p>Faixas sem informação de streams não pontuam nem avançam o nível. A pontuação mede apenas os streams, não a qualidade musical.</p><p>Para décadas, usamos o ano disponível no catálogo ou a primeira data documentada no MusicBrainz pelo ISRC, quando disponível.</p></details></section>';
+const rules='<section class="gemBox gemRules"><details><summary>Como funciona a pontuação?</summary><p>São sete níveis, uma faixa por nível. Escolha um dos três desafios oferecidos. Não vale repetir faixas. A pontuação máxima é 700. Cada ponto vale 10 m '+(giants?'de subida':'de descida')+'.</p><table class="gemScoreTable"><thead><tr><th>Streams</th><th>Pontos</th></tr></thead><tbody>'+ranges.map((r,i)=>'<tr><td>'+esc(r)+'</td><td>'+scoreTiers[giants?i:4-i]+'</td></tr>').join('')+'</tbody></table><p>Faixas sem informação de streams não pontuam nem avançam o nível. A pontuação mede apenas os streams, não a qualidade musical.</p><p>Para décadas, usamos o ano disponível no catálogo ou a primeira data documentada no MusicBrainz pelo ISRC, quando disponível.</p></details></section>';
 
 let content='';
 if(!started){content='<section class="gemBox"><h2>'+(giants?'Escolha os maiores sucessos':'Encontre o que poucos ouviram')+'</h2><p>A cada nível, escolha um desafio de título, década ou artista. Pesquise uma música no catálogo. Você tem sete chances de fazer a maior pontuação possível.</p><p>'+(giants?'Selecione as músicas mais ouvidas que se encaixem no tema.':'O segredo é encontrar faixas raras que realmente se encaixem no tema.')+'</p></section>'}
-else if(travel){content='<section class="gemBox"><div class="gemTravel" role="status"><div class="gemTravelShaft" aria-hidden="true"><div class="gemCabin">'+(giants?'↑':'↓')+'</div></div><h2>'+(giants?'Subindo…':'Descendo…')+'</h2><p>'+gemFormat(travel.from[1])+' m → '+gemFormat(travel.to[1])+' m · '+esc(travel.to[0])+'</p><div class="gemTravelMeter" aria-hidden="true"><i></i></div></div></section>'}
-else if(gemGame.reveal){let t=gemGame.picks[count-1];content='<section class="gemBox"><div class="gemLoot"><div class="gemStone" aria-hidden="true">'+symbol+'</div>'+gemCover(t)+'<h2>'+esc(t.name)+'</h2><p>'+esc(t.artist)+'</p><small>'+gemFormat(t.streams)+' streams</small><span class="gemReward">+'+gemFormat(t.points)+'</span><small>pontos · '+gemGrade(t.points)+'</small><p><a href="https://open.spotify.com/track/'+esc(t.id)+'" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a></p><button class="gemPrimary" id="gemNext">'+(count===gemLayers.length?'Ver resultado final':giants?'Subir mais alto ↑':'Descer mais fundo ↓')+'</button></div></section>'}
-else if(finished){let best=gemGame.picks.reduce((a,b)=>giants?(a.streams>=b.streams?a:b):(a.streams<=b.streams?a:b));content='<section class="gemBox gemEnd"><div class="gemStone" aria-hidden="true">'+[symbol,symbol,symbol].join(' ')+'</div><h2>'+(giants?'Você chegou ao topo!':'Você chegou ao núcleo!')+'</h2><strong>'+gemFormat(gemTotal())+'</strong><p>pontos de 700 possíveis</p><p>'+(giants?'Maior sucesso: ':'Gema mais rara: ')+'<b>'+esc(best.name)+'</b> · '+esc(best.artist)+' · '+gemFormat(best.streams)+' streams</p><button class="gemPrimary" id="gemAgain">'+(giants?'Nova subida':'Nova exploração')+'</button></section>'}
-else{let selected=gemGame.chosen;content='<section class="gemBox"><div class="gemProgress"><span>Nível '+(count+1)+' de 7 · '+gemLayers[layer][0]+'</span><strong>'+gemFormat(gemLayers[layer][1])+' m</strong></div><div class="gemProgressBar"><i style="width:'+Math.round(count/7*100)+'%"></i></div><h2>Escolha um desafio</h2><div class="gemThemes">'+gemGame.options.map((c,i)=>'<button class="gemTheme" data-gem-theme="'+i+'" aria-pressed="'+(selected===i)+'" '+(gemPickBusy?'disabled':'')+'><small>'+gemTypeLabel[c.type]+'</small>'+esc(c.title)+'</button>').join('')+'</div><div class="gemFoot"><button id="gemReroll" '+(gemGame.rerolled||gemPickBusy?'disabled':'')+'>'+(gemGame.rerolled?'Temas já trocados':'Trocar temas (1 por nível)')+'</button></div>'+(selected!==null?'<label class="gemSearch">Buscar música ou artista<input id="gemSearch" autocomplete="off" placeholder="Digite pelo menos 3 caracteres" value="'+esc(gemQuery)+'" '+(gemPickBusy?'disabled':'')+'></label><div class="gemResults" id="gemMatches" aria-live="polite"></div>':'<p>Selecione uma das opções para começar a busca.</p>')+'<p id="gemStatus" class="gemMsg '+(gemError?'gemError':'')+'" role="status">'+esc(gemMessage)+'</p></section>'}
-if(started&&!finished&&!travel)content+='<div class="gemFoot"><button id="gemReset" '+(gemPickBusy?'disabled':'')+'>'+(giants?'Reiniciar subida':'Reiniciar exploração')+'</button></div>';
+else if(gemGame.reveal){content=diveScene(gemGame.picks[count-1],count)}
+else if(finished){let best=gemGame.picks.reduce((a,b)=>giants?(a.streams>=b.streams?a:b):(a.streams<=b.streams?a:b));content='<section class="gemBox gemEnd"><div class="gemStone" aria-hidden="true">'+[symbol,symbol,symbol].join(' ')+'</div><h2>'+(giants?'Subida concluída!':'Mergulho na mina concluído!')+'</h2><strong>'+gemFormat(gemTotal())+'</strong><p>pontos de 700 possíveis · '+gemFormat(gemTotal()*10)+' m</p><p>'+(giants?'Maior sucesso: ':'Gema mais rara: ')+'<b>'+esc(best.name)+'</b> · '+esc(best.artist)+' · '+gemFormat(best.streams)+' streams</p><button class="gemPrimary" id="gemAgain">'+(giants?'Nova subida':'Nova exploração')+'</button></section>'}
+else{let selected=gemGame.chosen;content='<section class="gemBox"><div class="gemProgress"><span>Nível '+(count+1)+' de 7 · '+gemLayers[layer][0]+'</span><strong>'+gemFormat(depth)+' m</strong></div><div class="gemProgressBar"><i style="width:'+Math.round(count/7*100)+'%"></i></div><h2>Escolha um desafio</h2><div class="gemThemes">'+gemGame.options.map((c,i)=>'<button class="gemTheme" data-gem-theme="'+i+'" aria-pressed="'+(selected===i)+'" '+(gemPickBusy?'disabled':'')+'><small>'+gemTypeLabel[c.type]+'</small>'+esc(c.title)+'</button>').join('')+'</div><div class="gemFoot"><button id="gemReroll" '+(gemGame.rerolled||gemPickBusy?'disabled':'')+'>'+(gemGame.rerolled?'Temas já trocados':'Trocar temas (1 por nível)')+'</button></div>'+(selected!==null?'<label class="gemSearch">Buscar música ou artista<input id="gemSearch" autocomplete="off" placeholder="Digite pelo menos 3 caracteres" value="'+esc(gemQuery)+'" '+(gemPickBusy?'disabled':'')+'></label><div class="gemResults" id="gemMatches" aria-live="polite"></div>':'<p>Selecione uma das opções para começar a busca.</p>')+'<p id="gemStatus" class="gemMsg '+(gemError?'gemError':'')+'" role="status">'+esc(gemMessage)+'</p></section>'}
+if(started&&!finished&&!pending)content+='<div class="gemFoot"><button id="gemReset" '+(gemPickBusy?'disabled':'')+'>'+(giants?'Reiniciar subida':'Reiniciar exploração')+'</button></div>';
 gemsRoot.innerHTML+='<div class="gemLayout"><div>'+content+'</div><aside>'+map+finds+rules+'</aside></div>';
 if(D('gemStart'))D('gemStart').onclick=gemNew;if(D('gemAgain'))D('gemAgain').onclick=gemNew;
 if(D('gemReset'))D('gemReset').onclick=()=>{if(!gemPickBusy&&confirm('Abandonar esta exploração e começar outra?'))gemNew()};
-if(D('gemNext'))D('gemNext').onclick=()=>gemAdvance(count);
+if(D('gemNext'))D('gemNext').onclick=gemAdvance;
+if(pending)diveRun(gemGame.picks[count-1]);
 if(D('gemReroll'))D('gemReroll').onclick=()=>{if(gemPickBusy||gemGame.rerolled)return;gemGame.used.push(...gemGame.options.map(gemCatKey));gemGame.options=gemOptions();gemGame.rerolled=true;gemGame.chosen=null;gemQuery='';gemMessage='';gemError=false;gemSave();gemDraw()};
 gemsRoot.querySelectorAll('[data-gem-theme]').forEach(b=>b.onclick=()=>{if(gemPickBusy)return;gemGame.chosen=Number(b.dataset.gemTheme);gemMessage='';gemError=false;gemSave();gemDraw();D('gemSearch')?.focus()});
 const input=D('gemSearch');if(input){const trigger=()=>{clearTimeout(gemSearchTimer);let seq=++gemSeq;D('gemMatches').textContent=gemQuery.trim().length<3?'Digite pelo menos três caracteres.':'Aguardando pesquisa…';if(gemQuery.trim().length>=3)gemSearchTimer=setTimeout(()=>gemSearch(gemQuery.trim(),seq),700)};input.oninput=e=>{gemQuery=e.target.value;gemSetMessage('');trigger()};trigger()}
